@@ -41,7 +41,7 @@ export default async function MediaPage() {
               <h2 id="reviews-title" className="mt-4 text-3xl leading-tight">{reviews.heading || "Patient reviews"}</h2>
               {reviews.rating || reviews.featured?.length ? (
                 <div className="mt-6">
-                  <GoogleReviews reviews={reviews} />
+                  <GoogleReviews reviews={reviews} limit={1} />
                 </div>
               ) : (
                 <>
