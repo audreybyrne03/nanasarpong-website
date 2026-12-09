@@ -61,8 +61,8 @@ export function GoogleReviews({ reviews, tone = "ink", limit = 3 }: { reviews?: 
 }
 
 /** Homepage version: review cards in a grid with a rating footer (edebbi-style). */
-export function ReviewCards({ reviews }: { reviews?: ReviewsData | null }) {
-  const featured = (reviews?.featured ?? []).slice(0, 6);
+export function ReviewCards({ reviews, limit = 6 }: { reviews?: ReviewsData | null; limit?: number }) {
+  const featured = (reviews?.featured ?? []).slice(0, limit);
   const rating = reviews?.rating ?? null;
   if (!rating && !featured.length) return null;
   return (

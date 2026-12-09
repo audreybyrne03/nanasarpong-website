@@ -1,4 +1,4 @@
-import { GoogleReviews } from "@/components/Reviews";
+import { GoogleReviews, ReviewCards } from "@/components/Reviews";
 import { EmptyNote, Section } from "@/components/PageHeader";
 import { RichText } from "@/components/RichText";
 import { SanityImage } from "@/components/SanityImage";
@@ -64,7 +64,24 @@ export default async function MediaPage() {
           </aside>
         </div>
       </header>
-      <Section number="01" label="Videos, features & recognition" id="media">
+      {(reviews.rating || (reviews.featured?.length ?? 0) > 0 || testimonials.length > 0) && (
+        <Section number="01" label="Patient reviews & testimonials" title="What patients actually say." tone="deep" id="reviews">
+          <ReviewCards reviews={reviews} limit={12} />
+          {testimonials.length > 0 && (
+            <ul className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+              {testimonials.map((t) => (
+                <li key={t._id} className="flex flex-col border border-rule bg-paper p-7">
+                  <blockquote className="flex-1 font-serif text-[1.2rem] leading-snug">“{t.quote}”</blockquote>
+                  <p className="mt-6 border-t border-rule pt-4 text-[0.6875rem] uppercase tracking-[0.14em] text-slate">
+                    {[t.procedure, t.attribution, "Patient testimonial"].filter(Boolean).join(" · ")}
+                  </p>
+                </li>
+              ))}
+            </ul>
+          )}
+        </Section>
+      )}
+      <Section number={reviews.rating || (reviews.featured?.length ?? 0) > 0 || testimonials.length > 0 ? "02" : "01"} label="Videos, features & recognition" id="media">
         <div>
           <div>
             {items.length ? (
@@ -91,7 +108,7 @@ export default async function MediaPage() {
 
         </div>
       </Section>
-      <Section number="02" label="Press inquiries" tone="deep" id="press">
+      <Section number={reviews.rating || (reviews.featured?.length ?? 0) > 0 || testimonials.length > 0 ? "03" : "02"} label="Press inquiries" tone="deep" id="press">
         <p className="max-w-[60ch] text-lg">
           Dr. Sarpong comments on joint replacement, surgical technology and artificial intelligence, health equity, and the business of medicine.
         </p>
