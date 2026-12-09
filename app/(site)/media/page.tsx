@@ -9,6 +9,9 @@ import { getMedia, getSettings, getTestimonials } from "@/sanity/lib/data";
 
 export const generateMetadata = sectionMetadata("mediaPage", "Media", "/media");
 
+/** Re-render twice a day so the live Google rating and reviews stay current. */
+export const revalidate = 43200;
+
 export default async function MediaPage() {
   const [settings, items, testimonials] = await Promise.all([getSettings(), getMedia(), getTestimonials()]);
   const links = settings.mediaLinks ?? {};

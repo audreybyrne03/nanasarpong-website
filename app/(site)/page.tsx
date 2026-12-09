@@ -36,6 +36,9 @@ function Headline({ text, emphasis }: { text: string; emphasis?: string | null }
   );
 }
 
+/** Re-render twice a day so ORCID publications and Google reviews stay current. */
+export const revalidate = 43200;
+
 const pad = (n: number) => String(n).padStart(2, "0");
 
 export default async function HomePage() {
