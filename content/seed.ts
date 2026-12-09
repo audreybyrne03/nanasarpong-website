@@ -102,6 +102,7 @@ export const seedSettings: SiteSettings = {
         quote:
           "I had a wonderful experience with Dr. Nana Sarpong for my hip replacement surgery. The surgery went very well, and my recovery has been good. Dr. Sarpong is an excellent surgeon who demonstrated great skill, professionalism, and confidence…",
         author: "Maria K.",
+        procedure: "Hip replacement",
       },
     ],
     text: "Read what patients say about their care with Dr. Sarpong, or share your own experience.",
@@ -179,12 +180,12 @@ export const seedProfile: Profile = {
     { institution: "Tufts", line1: "MD/MBA, Alpha Omega Alpha", line2: "Brandeis University, BS, magna cum laude" },
   ],
   affiliations: [
-    "Hospital for Special Surgery",
-    "Weill Cornell Medicine",
-    "NewYork-Presbyterian",
-    "ABOS",
-    "AAHKS",
-    "AAOS",
+    { name: "Hospital for Special Surgery", logo: { localSrc: "/logos/hss.png", alt: "Hospital for Special Surgery", dimensions: { width: 447, height: 447, aspectRatio: 447/447 } } },
+    { name: "Weill Cornell Medicine", logo: { localSrc: "/logos/weill-cornell.png", alt: "Weill Cornell Medicine", dimensions: { width: 358, height: 82, aspectRatio: 358/82 } } },
+    { name: "NewYork-Presbyterian", logo: { localSrc: "/logos/nyp.png", alt: "NewYork-Presbyterian", dimensions: { width: 447, height: 447, aspectRatio: 447/447 } } },
+    { name: "American Board of Orthopaedic Surgery", logo: { localSrc: "/logos/abos.png", alt: "American Board of Orthopaedic Surgery", dimensions: { width: 509, height: 602, aspectRatio: 509/602 } } },
+    { name: "American Association of Hip and Knee Surgeons", logo: { localSrc: "/logos/aahks.png", alt: "American Association of Hip and Knee Surgeons", dimensions: { width: 738, height: 210, aspectRatio: 738/210 } } },
+    { name: "American Academy of Orthopaedic Surgeons", logo: { localSrc: "/logos/aaos.png", alt: "American Academy of Orthopaedic Surgeons", dimensions: { width: 698, height: 284, aspectRatio: 698/284 } } },
   ],
   training: [
     { years: "2026–present", title: "Attending Orthopaedic Surgeon, Hip & Knee Replacement", organization: "Hospital for Special Surgery (HSS)", detail: "Assistant Professor of Orthopaedic Surgery, Weill Cornell Medical College" },

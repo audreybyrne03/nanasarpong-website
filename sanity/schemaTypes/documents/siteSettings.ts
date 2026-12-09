@@ -66,6 +66,7 @@ export const siteSettings = defineType({
               fields: [
                 defineField({ name: "quote", title: "Review text", type: "text", rows: 4, validation: (r) => r.required() }),
                 defineField({ name: "author", title: "Reviewer (as shown on Google)", type: "string" }),
+                defineField({ name: "procedure", title: "Procedure (optional)", type: "string", description: "e.g. Hip replacement" }),
                 defineField({ name: "date", title: "Date (optional)", type: "string" }),
               ],
               preview: { select: { title: "quote", subtitle: "author" } },

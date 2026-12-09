@@ -56,13 +56,14 @@ export function formatDate(value: string | null | undefined, style: "long" | "mo
   );
 }
 
-/** True if a dated item is today or later (by calendar month for YYYY-MM values). */
+/** True if a dated item is today or later; a YYYY-MM date counts as past from the first of that month. */
 export function isUpcoming(value: string | null | undefined, now = new Date()): boolean {
   const v = clean(value);
   const date = parseDate(v);
   if (!date || !v) return false;
   if (/^\d{4}-\d{2}$/.test(v)) {
-    return date.getFullYear() > now.getFullYear() || (date.getFullYear() === now.getFullYear() && date.getMonth() >= now.getMonth());
+    // Month-only dates: upcoming until that month starts (we can't know the day).
+    return date.getFullYear() > now.getFullYear() || (date.getFullYear() === now.getFullYear() && date.getMonth() > now.getMonth());
   }
   const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
   return date >= today;

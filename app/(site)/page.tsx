@@ -1,7 +1,7 @@
 import Link from "next/link";
 
 import { PublicationCitation } from "@/components/PublicationCitation";
-import { GoogleReviews } from "@/components/Reviews";
+import { ReviewCards } from "@/components/Reviews";
 import { Section } from "@/components/PageHeader";
 import { PhysicianJsonLd } from "@/components/StructuredData";
 import { SanityImage } from "@/components/SanityImage";
@@ -144,13 +144,13 @@ export default async function HomePage() {
               </div>
             )}
             {(profile.affiliations?.length ?? 0) > 0 && (
-              <div className="flex flex-col gap-6 border-t border-rule py-9 lg:flex-row lg:items-center lg:justify-between">
-                <p className="eyebrow shrink-0 text-slate">Credentialed & affiliated with</p>
-                <ul className="flex flex-wrap items-center gap-x-10 gap-y-5 font-serif text-[1.35rem] text-ink/80 lg:justify-end">
+              <div className="border-t border-rule py-10">
+                <p className="eyebrow text-slate">Credentialed & affiliated with</p>
+                <ul className="mt-7 flex flex-wrap items-center justify-between gap-x-8 gap-y-6 font-serif text-[1.35rem] text-ink/80">
                   {profile.affiliations!.map((entry) => {
                     const a = typeof entry === "string" ? { name: entry } : entry;
                     const mark = a.logo && (a.logo.localSrc || a.logo.asset) ? (
-                      <SanityImage image={a.logo} width={180} sizes="180px" alt={a.name} className="h-12 w-auto max-w-[180px] object-contain" />
+                      <SanityImage image={a.logo} width={200} sizes="200px" alt={a.name} className="h-14 w-auto max-w-[190px] object-contain" />
                     ) : (
                       a.name
                     );
@@ -289,8 +289,8 @@ export default async function HomePage() {
 
       {/* Google rating + reviews (only shown once real ones are entered) */}
       {(settings.reviews?.rating || (settings.reviews?.featured?.length ?? 0) > 0) && (
-        <Section number={pad(++n)} label="Patient voices" title="What patients say" tone="deep" id="reviews">
-          <GoogleReviews reviews={settings.reviews} tone="paper" />
+        <Section number={pad(++n)} label="Patient voices" title="What patients actually say." tone="deep" id="reviews">
+          <ReviewCards reviews={settings.reviews} />
         </Section>
       )}
 

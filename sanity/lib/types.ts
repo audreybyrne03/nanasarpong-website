@@ -110,7 +110,7 @@ export interface SiteSettings {
     /** Copied from his Google listing, e.g. 4.9 — never estimated. */
     rating?: number | null;
     count?: number | null;
-    featured?: { quote: string; author?: string | null; date?: string | null }[] | null;
+    featured?: { quote: string; author?: string | null; date?: string | null; procedure?: string | null }[] | null;
   } | null;
   mediaLinks?: { linkedinUrl?: string | null; instagramUrl?: string | null } | null;
   footerNote?: string | null;

@@ -1,5 +1,6 @@
 import { GoogleReviews } from "@/components/Reviews";
-import { EmptyNote, PageHeader, Section } from "@/components/PageHeader";
+import { EmptyNote, Section } from "@/components/PageHeader";
+import { RichText } from "@/components/RichText";
 import { SanityImage } from "@/components/SanityImage";
 import { SmartLink } from "@/components/SmartLink";
 import { sectionMetadata } from "@/lib/pageMeta";
@@ -17,40 +18,22 @@ export default async function MediaPage() {
 
   return (
     <>
-      <PageHeader eyebrow="Media" title={page?.title || "Media"} intro={page?.intro} />
-      <Section number="01" label="Videos, features & recognition" id="media">
-        <div className="grid gap-14 lg:grid-cols-12">
-          <div className="lg:col-span-8">
+      <header className="bg-ink text-paper">
+        <div className="mx-auto grid max-w-6xl gap-12 px-6 pb-16 pt-10 md:px-10 md:pb-20 md:pt-16 lg:grid-cols-12">
+          <div className="lg:col-span-7">
+            <p className="eyebrow text-copper-light">Media</p>
+            <div className="hero-rule mt-5 h-px w-24 bg-copper" aria-hidden />
+            <h1 className="mt-8 text-5xl leading-[1.02] md:text-7xl">{page?.title || "Media"}</h1>
+            {page?.intro && <RichText value={page.intro} className="prose-on-ink mt-6 max-w-[52ch] text-lg leading-relaxed text-paper-text/85" />}
             {(links.linkedinUrl || links.instagramUrl) && (
-              <p className="mb-10 flex flex-wrap gap-3">
-                {links.linkedinUrl && <SmartLink href={links.linkedinUrl} className="btn btn-ghost">LinkedIn <span aria-hidden>→</span></SmartLink>}
-                {links.instagramUrl && <SmartLink href={links.instagramUrl} className="btn btn-ghost">Instagram <span aria-hidden>→</span></SmartLink>}
+              <p className="mt-8 flex flex-wrap gap-3">
+                {links.linkedinUrl && <SmartLink href={links.linkedinUrl} className="btn btn-ghost-light">LinkedIn <span aria-hidden>→</span></SmartLink>}
+                {links.instagramUrl && <SmartLink href={links.instagramUrl} className="btn btn-ghost-light">Instagram <span aria-hidden>→</span></SmartLink>}
               </p>
             )}
-            {items.length ? (
-              <ul className="grid gap-x-10 gap-y-12 md:grid-cols-2">
-                {items.map((m) => (
-                  <li key={m._id} className="border-t border-ink pt-5">
-                    {m.image && <SanityImage image={m.image} width={420} aspect={16 / 9} sizes="(min-width: 1024px) 360px, 100vw" className="mb-4 h-auto w-full" />}
-                    <p className="text-sm text-slate">
-                      <span className="text-copper-dark">{MEDIA_TYPE_LABELS[clean(m.type) ?? ""] ?? "Media"}</span>
-                      {m.outlet && ` · ${m.outlet}`}
-                      {m.date && ` · ${formatDate(m.date, "month")}`}
-                    </p>
-                    <h2 className="mt-2 text-2xl leading-snug">
-                      {m.url ? <SmartLink href={m.url} className="link-quiet">{m.title}</SmartLink> : m.title}
-                    </h2>
-                    {m.summary && <p className="mt-2 text-[0.9375rem] text-slate">{m.summary}</p>}
-                  </li>
-                ))}
-              </ul>
-            ) : (
-              <EmptyNote>Media features will appear here.</EmptyNote>
-            )}
           </div>
-
-          <aside aria-labelledby="reviews-title" className="lg:col-span-4">
-            <div className="bg-ink p-8 text-paper">
+          <aside aria-labelledby="reviews-title" className="lg:col-span-5">
+            <div className="border border-ink-line bg-ink-raised p-8 text-paper">
               <p className="eyebrow text-copper-light">Testimonials</p>
               <h2 id="reviews-title" className="mt-4 text-3xl leading-tight">{reviews.heading || "Patient reviews"}</h2>
               {reviews.rating || reviews.featured?.length ? (
@@ -79,6 +62,33 @@ export default async function MediaPage() {
               )}
             </div>
           </aside>
+        </div>
+      </header>
+      <Section number="01" label="Videos, features & recognition" id="media">
+        <div>
+          <div>
+            {items.length ? (
+              <ul className="grid gap-x-10 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
+                {items.map((m) => (
+                  <li key={m._id} className="border-t border-ink pt-5">
+                    {m.image && <SanityImage image={m.image} width={420} aspect={16 / 9} sizes="(min-width: 1024px) 360px, 100vw" className="mb-4 h-auto w-full" />}
+                    <p className="text-sm text-slate">
+                      <span className="text-copper-dark">{MEDIA_TYPE_LABELS[clean(m.type) ?? ""] ?? "Media"}</span>
+                      {m.outlet && ` · ${m.outlet}`}
+                      {m.date && ` · ${formatDate(m.date, "month")}`}
+                    </p>
+                    <h2 className="mt-2 text-2xl leading-snug">
+                      {m.url ? <SmartLink href={m.url} className="link-quiet">{m.title}</SmartLink> : m.title}
+                    </h2>
+                    {m.summary && <p className="mt-2 text-[0.9375rem] text-slate">{m.summary}</p>}
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <EmptyNote>Media features will appear here.</EmptyNote>
+            )}
+          </div>
+
         </div>
       </Section>
       <Section number="02" label="Press inquiries" tone="deep" id="press">
