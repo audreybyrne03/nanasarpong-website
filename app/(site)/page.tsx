@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import { PublicationCitation } from "@/components/PublicationCitation";
+import { GoogleReviews } from "@/components/Reviews";
 import { Section } from "@/components/PageHeader";
 import { PhysicianJsonLd } from "@/components/StructuredData";
 import { SanityImage } from "@/components/SanityImage";
@@ -278,6 +279,13 @@ export default async function HomePage() {
             ))}
           </ul>
         </section>
+      )}
+
+      {/* Google rating + reviews (only shown once real ones are entered) */}
+      {(settings.reviews?.rating || (settings.reviews?.featured?.length ?? 0) > 0) && (
+        <Section number={pad(++n)} label="Patient voices" title="What patients say" tone="deep" id="reviews">
+          <GoogleReviews reviews={settings.reviews} tone="paper" />
+        </Section>
       )}
 
       {/* Testimonials (only shown once consented quotes exist) ---------- */}

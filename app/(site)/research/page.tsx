@@ -30,6 +30,12 @@ export default async function ResearchPage() {
               <dd className="order-first font-serif text-5xl tabular-nums">{grants.length}</dd>
             </div>
           )}
+          {chapters.length > 0 && (
+            <div className="flex flex-col border-l border-copper/60 pl-5">
+              <dt className="text-sm text-paper-text/70">Textbook chapters</dt>
+              <dd className="order-first font-serif text-5xl tabular-nums">{chapters.length}</dd>
+            </div>
+          )}
           <div className="flex flex-col justify-end">
             <dt className="sr-only">PubMed</dt>
             <dd>

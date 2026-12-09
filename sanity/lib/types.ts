@@ -103,7 +103,15 @@ export interface SiteSettings {
     links?: LinkValue[] | null;
   } | null;
   socialLinks?: SocialLink[] | null;
-  reviews?: { googleUrl?: string | null; heading?: string | null; text?: string | null } | null;
+  reviews?: {
+    googleUrl?: string | null;
+    heading?: string | null;
+    text?: string | null;
+    /** Copied from his Google listing, e.g. 4.9 — never estimated. */
+    rating?: number | null;
+    count?: number | null;
+    featured?: { quote: string; author?: string | null; date?: string | null }[] | null;
+  } | null;
   mediaLinks?: { linkedinUrl?: string | null; instagramUrl?: string | null } | null;
   footerNote?: string | null;
   medicalDisclaimer?: string | null;

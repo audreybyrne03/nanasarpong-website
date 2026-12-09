@@ -1,3 +1,4 @@
+import { GoogleReviews } from "@/components/Reviews";
 import { EmptyNote, PageHeader, Section } from "@/components/PageHeader";
 import { SanityImage } from "@/components/SanityImage";
 import { SmartLink } from "@/components/SmartLink";
@@ -52,7 +53,20 @@ export default async function MediaPage() {
             <div className="bg-ink p-8 text-paper">
               <p className="eyebrow text-copper-light">Testimonials</p>
               <h2 id="reviews-title" className="mt-4 text-3xl leading-tight">{reviews.heading || "Patient reviews"}</h2>
-              {reviews.text && <p className="mt-4 text-paper-text/80">{reviews.text}</p>}
+              {reviews.rating || reviews.featured?.length ? (
+                <div className="mt-6">
+                  <GoogleReviews reviews={reviews} />
+                </div>
+              ) : (
+                <>
+                  {reviews.text && <p className="mt-4 text-paper-text/80">{reviews.text}</p>}
+                  {reviews.googleUrl && (
+                    <p className="mt-8">
+                      <SmartLink href={reviews.googleUrl} className="btn btn-copper">Read reviews on Google <span aria-hidden>→</span></SmartLink>
+                    </p>
+                  )}
+                </>
+              )}
               {testimonials.length > 0 && (
                 <ul className="mt-8 space-y-7 border-t border-ink-line pt-7">
                   {testimonials.slice(0, 3).map((t) => (
@@ -62,11 +76,6 @@ export default async function MediaPage() {
                     </li>
                   ))}
                 </ul>
-              )}
-              {reviews.googleUrl && (
-                <p className="mt-8">
-                  <SmartLink href={reviews.googleUrl} className="btn btn-copper">Read reviews on Google <span aria-hidden>→</span></SmartLink>
-                </p>
               )}
             </div>
           </aside>

@@ -45,6 +45,33 @@ export const siteSettings = defineType({
         defineField({ name: "googleUrl", title: "Google profile / reviews link", type: "url" }),
         defineField({ name: "heading", title: "Heading", type: "string" }),
         defineField({ name: "text", title: "Short text", type: "text", rows: 2 }),
+        defineField({
+          name: "rating",
+          title: "Google star rating",
+          type: "number",
+          description: "Copy exactly from his Google listing (e.g. 4.9). Leave blank to hide the rating.",
+          validation: (r) => r.min(1).max(5).precision(1),
+        }),
+        defineField({ name: "count", title: "Number of Google reviews", type: "number" }),
+        defineField({
+          name: "featured",
+          title: "Featured reviews",
+          type: "array",
+          description: "Paste real reviews word for word from Google, with the name exactly as Google shows it.",
+          validation: (r) => r.max(6),
+          of: [
+            defineArrayMember({
+              type: "object",
+              name: "review",
+              fields: [
+                defineField({ name: "quote", title: "Review text", type: "text", rows: 4, validation: (r) => r.required() }),
+                defineField({ name: "author", title: "Reviewer (as shown on Google)", type: "string" }),
+                defineField({ name: "date", title: "Date (optional)", type: "string" }),
+              ],
+              preview: { select: { title: "quote", subtitle: "author" } },
+            }),
+          ],
+        }),
       ],
     }),
     defineField({
