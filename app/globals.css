@@ -3,8 +3,8 @@
 /*
  * Design tokens
  * Deep navy and warm paper, with a copper accent used for rules, numbers and
- * marks (and as text only where contrast allows). Instrument Serif for
- * display, Hanken Grotesk for everything else.
+ * marks (and as text only where contrast allows). Newsreader for display
+ * and IBM Plex Sans for text — the same pairing as audreybyrnemd.com.
  */
 @theme {
   --color-ink: #0e1a2b;          /* deep navy — masthead, headings */
@@ -19,8 +19,8 @@
   --color-slate: #4b5667;        /* secondary text on paper (AA) */
   --color-rule: #dcd2c1;         /* hairlines on paper */
 
-  --font-serif: "Instrument Serif", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
-  --font-sans: "Hanken Grotesk Variable", "Helvetica Neue", Arial, sans-serif;
+  --font-serif: "Newsreader Variable", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --font-sans: "IBM Plex Sans Variable", "Helvetica Neue", Arial, sans-serif;
 
   --ease-editorial: cubic-bezier(0.22, 0.61, 0.36, 1);
 }
@@ -45,7 +45,8 @@
   h1, h2, h3 {
     font-family: var(--font-serif);
     font-weight: 400;
-    letter-spacing: -0.01em;
+    font-optical-sizing: auto;
+    letter-spacing: -0.015em;
     text-wrap: balance;
   }
 
@@ -126,8 +127,8 @@
     display: inline-flex;
     align-items: center;
     gap: 0.6em;
-    border-radius: 999px;
-    padding: 0.8em 1.5em;
+    border-radius: 0;
+    padding: 0.95em 1.6em;
     font-size: 0.9375rem;
     font-weight: 500;
     line-height: 1.2;

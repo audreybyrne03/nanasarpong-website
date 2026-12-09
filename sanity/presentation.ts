@@ -13,7 +13,7 @@ export const resolve: PresentationPluginOptions["resolve"] = {
       resolve: (doc) => ({
         locations: [
           { title: doc?.title || "Untitled", href: `/care/${doc?.slug}` },
-          { title: "Hip & Knee Care", href: "/care" },
+          { title: "Hip & Knee Arthritis", href: "/care" },
         ],
       }),
     }),

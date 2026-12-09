@@ -11,10 +11,12 @@ import { SmartLink } from "./SmartLink";
 interface Props {
   name: string;
   credentials?: string | null;
+  tagline?: string | null;
+  phone?: string | null;
   booking: { href: string; label: string };
 }
 
-export function SiteHeader({ name, credentials, booking }: Props) {
+export function SiteHeader({ name, credentials, tagline, phone, booking }: Props) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [lastPath, setLastPath] = useState(pathname);
@@ -44,12 +46,13 @@ export function SiteHeader({ name, credentials, booking }: Props) {
     <header className="relative z-30 bg-ink text-paper">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-6 px-6 py-5 md:px-10">
         <Link href="/" className="group leading-none" aria-current={pathname === "/" ? "page" : undefined}>
-          <span className="font-serif text-[1.6rem] tracking-[-0.01em] transition-colors group-hover:text-copper-light">{name}</span>
+          <span className="block font-serif text-[1.6rem] tracking-[-0.01em] transition-colors group-hover:text-copper-light">{name}</span>
           {credentials && <span className="ml-2 text-xs font-medium tracking-[0.12em] text-copper-light">{credentials}</span>}
+          {tagline && <span className="mt-1.5 block text-[0.6875rem] font-medium uppercase tracking-[0.22em] text-paper-text/60">{tagline}</span>}
         </Link>
 
         <nav aria-label="Main" className="hidden xl:block">
-          <ul className="flex items-center gap-7 text-[0.9375rem]">
+          <ul className="flex items-center gap-6 text-[0.9375rem]">
             {NAV_ITEMS.map((item) => (
               <li key={item.href}>
                 <Link
@@ -64,9 +67,14 @@ export function SiteHeader({ name, credentials, booking }: Props) {
           </ul>
         </nav>
 
-        <div className="flex items-center gap-3">
-          <SmartLink href={booking.href} className="btn btn-copper hidden !py-2.5 sm:inline-flex">
-            {booking.label}
+        <div className="flex items-center gap-5">
+          {phone && (
+            <a href={`tel:${phone.replace(/[^\d+]/g, "")}`} className="hidden whitespace-nowrap text-[0.9375rem] text-paper-text/85 hover:text-paper 2xl:inline">
+              {phone}
+            </a>
+          )}
+          <SmartLink href={booking.href} className="btn btn-copper hidden whitespace-nowrap !py-3 sm:inline-flex">
+            {booking.label} <span aria-hidden>→</span>
           </SmartLink>
           <button
             ref={buttonRef}
@@ -98,9 +106,14 @@ export function SiteHeader({ name, credentials, booking }: Props) {
               </Link>
             </li>
           ))}
+          {phone && (
+            <li className="pt-3">
+              <a href={`tel:${phone.replace(/[^\d+]/g, "")}`} className="text-paper-text/85">Call {phone}</a>
+            </li>
+          )}
           <li className="pt-4 sm:hidden">
             <SmartLink href={booking.href} className="btn btn-copper">
-              {booking.label}
+              {booking.label} <span aria-hidden>→</span>
             </SmartLink>
           </li>
         </ul>

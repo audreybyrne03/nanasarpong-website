@@ -61,10 +61,7 @@ export default async function AboutPage() {
             )}
           </dl>
           <p className="mt-8 flex flex-wrap gap-3">
-            <SmartLink href={booking.href} className="btn btn-copper">{booking.label}</SmartLink>
-            {settings.appointments?.profileUrl && (
-              <SmartLink href={settings.appointments.profileUrl} className="btn btn-ghost">HSS profile</SmartLink>
-            )}
+            <SmartLink href={booking.href} className="btn btn-copper">{booking.label} <span aria-hidden>→</span></SmartLink>
             {profile.cvUrl && <SmartLink href={`${profile.cvUrl}?dl=`} className="btn btn-ghost">Download CV (PDF)</SmartLink>}
           </p>
         </aside>

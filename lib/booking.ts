@@ -7,6 +7,6 @@ export function bookingLink(settings: SiteSettings | null | undefined) {
   const url = clean(settings?.appointments?.bookingUrl);
   return {
     href: url || "/appointments",
-    label: settings?.appointments?.bookingLabel || "Book an appointment",
+    label: settings?.appointments?.bookingLabel || "Book an appointment at HSS",
   };
 }

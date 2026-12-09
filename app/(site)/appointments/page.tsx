@@ -23,16 +23,12 @@ export default async function AppointmentsPage() {
       <PageHeader eyebrow="Appointments" title={page?.title || "Appointments"} intro={page?.intro}>
         <div className="mt-10 flex flex-wrap items-center gap-4">
           {appt.bookingUrl && (
-            <SmartLink href={appt.bookingUrl} className="btn btn-copper">{appt.bookingLabel || "Book an appointment"}</SmartLink>
+            <SmartLink href={appt.bookingUrl} className="btn btn-copper">{appt.bookingLabel || "Book an appointment at HSS"} <span aria-hidden>→</span></SmartLink>
           )}
           {appt.phone && (
             <a href={telHref(appt.phone)} className="btn btn-ghost-light">Call {appt.phone}</a>
           )}
-          {appt.profileUrl && (
-            <SmartLink href={appt.profileUrl} className="text-[0.9375rem] text-paper-text/80 underline decoration-ink-line underline-offset-4 hover:text-paper hover:decoration-copper">
-              View HSS profile →
-            </SmartLink>
-          )}
+
         </div>
         {!hasBooking && appt.comingSoonNote && (
           <p className="mt-8 max-w-[60ch] border-l-2 border-copper pl-4 text-paper-text/85">{appt.comingSoonNote}</p>
@@ -49,7 +45,6 @@ export default async function AppointmentsPage() {
               {l.note && <p className="mt-3 text-sm text-copper-dark">{l.note}</p>}
               <p className="mt-5 flex flex-wrap gap-3 text-sm">
                 {l.phone && <a href={telHref(l.phone)} className="btn btn-ghost">{l.phone}</a>}
-                {l.bookingUrl && <SmartLink href={l.bookingUrl} className="btn btn-ink">Book at this office</SmartLink>}
                 {l.mapUrl && <SmartLink href={l.mapUrl} className="btn btn-ghost">Directions</SmartLink>}
               </p>
             </li>

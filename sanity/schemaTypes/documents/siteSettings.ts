@@ -3,7 +3,7 @@ import { defineArrayMember, defineField, defineType } from "sanity";
 
 const PAGES = [
   ["aboutPage", "About page"],
-  ["carePage", "Hip & Knee Care page"],
+  ["carePage", "Hip & Knee Arthritis page"],
   ["researchPage", "Research page"],
   ["innovationPage", "Innovation page"],
   ["speakingPage", "Speaking page"],
@@ -36,6 +36,28 @@ export const siteSettings = defineType({
       description: "Used by search engines and link previews when a page has no description of its own.",
     }),
     defineField({ name: "socialLinks", title: "Profile links", type: "array", group: "general", of: [defineArrayMember({ type: "socialLink" })] }),
+    defineField({
+      name: "reviews",
+      title: "Patient reviews (Media page)",
+      type: "object",
+      group: "general",
+      fields: [
+        defineField({ name: "googleUrl", title: "Google profile / reviews link", type: "url" }),
+        defineField({ name: "heading", title: "Heading", type: "string" }),
+        defineField({ name: "text", title: "Short text", type: "text", rows: 2 }),
+      ],
+    }),
+    defineField({
+      name: "mediaLinks",
+      title: "Social links on the Media page",
+      type: "object",
+      group: "general",
+      description: "Shown under “Videos, features & recognition” when filled in.",
+      fields: [
+        defineField({ name: "linkedinUrl", title: "LinkedIn", type: "url" }),
+        defineField({ name: "instagramUrl", title: "Instagram", type: "url" }),
+      ],
+    }),
     defineField({ name: "footerNote", title: "Footer note", type: "string", group: "general" }),
     defineField({ name: "medicalDisclaimer", title: "Medical disclaimer (footer)", type: "text", rows: 3, group: "general" }),
     defineField({

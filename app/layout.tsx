@@ -1,7 +1,7 @@
 // Self-hosted variable fonts (no runtime request to Google Fonts).
-import "@fontsource-variable/hanken-grotesk";
-import "@fontsource/instrument-serif/400.css";
-import "@fontsource/instrument-serif/400-italic.css";
+import "@fontsource-variable/ibm-plex-sans";
+import "@fontsource-variable/newsreader/opsz.css";
+import "@fontsource-variable/newsreader/opsz-italic.css";
 import "./globals.css";
 
 import type { Viewport } from "next";

@@ -34,7 +34,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
       </a>
       {isDraftMode && <DraftModeBanner />}
       <AnnouncementBar announcement={settings.announcement} />
-      <SiteHeader name={profile.name ? `Dr. ${profile.name.replace(/^Dr\.?\s*/i, "")}` : DEFAULT_SITE_TITLE} credentials={null} booking={booking} />
+      <SiteHeader name={profile.name ? `Dr. ${profile.name.replace(/^Dr\.?\s*/i, "")}` : DEFAULT_SITE_TITLE} credentials={null} tagline="Hip & Knee Replacement" phone={settings.appointments?.phone} booking={booking} />
       <main id="main" tabIndex={-1} className="flex-1 focus:outline-none">
         {children}
       </main>

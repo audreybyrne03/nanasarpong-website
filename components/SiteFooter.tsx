@@ -19,7 +19,7 @@ export function SiteFooter({ settings, profile, booking }: { settings: SiteSetti
             </p>
             {settings.footerNote && <p className="mt-3 max-w-[40ch] text-paper-text/75">{settings.footerNote}</p>}
             <p className="mt-6">
-              <SmartLink href={booking.href} className="btn btn-copper">{booking.label}</SmartLink>
+              <SmartLink href={booking.href} className="btn btn-copper">{booking.label} <span aria-hidden>→</span></SmartLink>
             </p>
           </div>
           <nav aria-label="Footer" className="md:col-span-3">

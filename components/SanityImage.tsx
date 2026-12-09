@@ -24,6 +24,7 @@ export function SanityImage({ image, width, aspect, sizes, className, priority, 
     return (
       <Image
         src={local.localSrc}
+        unoptimized={local.localSrc.endsWith(".svg")}
         width={width}
         height={Math.round(width / ratio)}
         sizes={sizes}

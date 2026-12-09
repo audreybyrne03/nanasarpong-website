@@ -43,7 +43,7 @@ export default async function ProcedurePage(props: PageProps<"/care/[slug]">) {
       <header className="bg-ink text-paper">
         <div className="mx-auto max-w-6xl px-6 pb-16 pt-10 md:px-10 md:pb-20 md:pt-16">
           <p className="text-sm text-paper-text/75">
-            <Link href="/care" className="underline decoration-ink-line underline-offset-4 hover:text-paper hover:decoration-copper">Hip & Knee Care</Link>
+            <Link href="/care" className="underline decoration-ink-line underline-offset-4 hover:text-paper hover:decoration-copper">Hip & Knee Arthritis</Link>
             {procedure.category && <span> / {PROCEDURE_CATEGORY_LABELS[clean(procedure.category)]}</span>}
           </p>
           <div className="hero-rule mt-5 h-px w-24 bg-copper" aria-hidden />
@@ -74,7 +74,7 @@ export default async function ProcedurePage(props: PageProps<"/care/[slug]">) {
             <p className="font-serif text-2xl leading-snug">Is this the right option for you?</p>
             <p className="mt-2 text-sm text-paper-text/75">Every recommendation starts with a consultation, an examination and a review of your imaging.</p>
             <p className="mt-5">
-              <SmartLink href={booking.href} className="btn btn-copper">{booking.label}</SmartLink>
+              <SmartLink href={booking.href} className="btn btn-copper">{booking.label} <span aria-hidden>→</span></SmartLink>
             </p>
           </div>
           {others.length > 0 && (

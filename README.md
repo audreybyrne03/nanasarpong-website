@@ -11,14 +11,14 @@ Everything routine is edited in the Studio at **`/studio`**, with no code change
 | Booking link, phone, insurance note, contact e-mails | **Site settings → Appointments & contact** |
 | The HSS announcement bar (and when it disappears) | **Site settings → Homepage → Announcement bar** |
 | Homepage headline, buttons, highlight numbers, pillars | **Site settings → Homepage** |
-| Bio, portrait, training, roles, honors, societies, CV PDF | **Profile & bio** |
+| Bio, portrait, training (newest first), homepage training & affiliations strip, roles, honors, CV PDF | **Profile & bio** |
 | Offices (each can auto-appear/disappear by date) | **Office locations** |
 | Procedure pages | **Procedures** |
 | A new advisory board, consulting or education role | **Industry & advisory roles** |
 | Innovation areas (robotics, mixed reality, AI…) | **Innovation projects** |
 | Grants | **Research grants** (amounts are hidden unless “Show amount” is ticked) |
 | Talks and course faculty | **Talks & courses** (dates in the future show as “Upcoming” automatically) |
-| Press, videos, recognition | **Media** |
+| Press, videos, recognition | **Media** (LinkedIn, Instagram and the Google reviews link are in Site settings → General) |
 | Patient quotes | **Patient testimonials** — only shown when “consent on file” is ticked |
 | Featuring, hiding or correcting a paper | **Publications** — see below |
 

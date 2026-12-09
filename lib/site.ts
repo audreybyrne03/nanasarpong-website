@@ -2,7 +2,7 @@ import { stegaClean } from "next-sanity";
 
 export const NAV_ITEMS = [
   { href: "/about", label: "About" },
-  { href: "/care", label: "Hip & Knee Care" },
+  { href: "/care", label: "Hip & Knee Arthritis" },
   { href: "/research", label: "Research" },
   { href: "/innovation", label: "Innovation" },
   { href: "/speaking", label: "Speaking" },
@@ -48,7 +48,7 @@ export function formatDate(value: string | null | undefined, style: "long" | "mo
   const date = parseDate(v);
   if (!date || !v) return "";
   // A value with no day ("2026-05") is shown as a month even when "long" is asked for.
-  const effective = style === "long" && /^\d{4}-\d{2}$/.test(v) ? "month" : style === "long" && /^\d{4}$/.test(v) ? "year" : style;
+  const effective = /^\d{4}$/.test(v) ? "year" : style === "long" && /^\d{4}-\d{2}$/.test(v) ? "month" : style;
   if (effective === "year") return String(date.getFullYear());
   return date.toLocaleDateString(
     "en-US",

@@ -77,8 +77,8 @@ export default async function HomePage() {
             </div>
             {hero.intro && <p className="hero-after mt-8 max-w-[52ch] text-lg leading-relaxed text-paper-text/85">{hero.intro}</p>}
             <div className="hero-after mt-10 flex flex-wrap gap-3">
-              <SmartLink href={hero.primaryCta?.url === "/appointments" ? booking.href : hero.primaryCta?.url || booking.href} className="btn btn-copper">
-                {hero.primaryCta?.label || booking.label}
+              <SmartLink href={!hero.primaryCta?.url || hero.primaryCta.url === "/appointments" ? booking.href : hero.primaryCta.url} className="btn btn-copper">
+                {!hero.primaryCta?.url || hero.primaryCta.url === "/appointments" ? booking.label : hero.primaryCta.label} <span aria-hidden>→</span>
               </SmartLink>
               {hero.secondaryCta?.url && (
                 <SmartLink href={hero.secondaryCta.url} className="btn btn-ghost-light">
@@ -124,18 +124,35 @@ export default async function HomePage() {
         )}
       </section>
 
-      {/* Training strip ------------------------------------------------- */}
-      {(profile.training?.length ?? 0) > 0 && (
-        <section aria-label="Training" className="border-b border-rule">
-          <ol className="mx-auto grid max-w-6xl gap-x-px gap-y-6 px-6 py-10 sm:grid-cols-2 md:px-10 lg:grid-cols-3 xl:grid-cols-6">
-            {profile.training!.map((t, i) => (
-              <li key={i} className="pr-6">
-                <p className="text-xs font-medium tabular-nums tracking-[0.08em] text-copper-dark">{t.years}</p>
-                <p className="mt-1 font-serif text-lg leading-snug">{t.organization}</p>
-                <p className="mt-1 text-sm text-slate">{t.title}</p>
-              </li>
-            ))}
-          </ol>
+      {/* Training & appointments + affiliations (edebbi-style) --------- */}
+      {((profile.credentialStrip?.length ?? 0) > 0 || (profile.affiliations?.length ?? 0) > 0) && (
+        <section aria-label="Training and appointments" className="border-b border-rule">
+          <div className="mx-auto max-w-6xl px-6 md:px-10">
+            {(profile.credentialStrip?.length ?? 0) > 0 && (
+              <div className="py-12 md:py-14">
+                <p className="eyebrow text-slate">Training & appointments</p>
+                <ul className="mt-7 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
+                  {profile.credentialStrip!.map((c) => (
+                    <li key={c.institution}>
+                      <p className="font-serif text-[2.1rem] leading-none tracking-[-0.01em]">{c.institution}</p>
+                      {c.line1 && <p className="mt-3 text-[0.9375rem] text-slate">{c.line1}</p>}
+                      {c.line2 && <p className="text-[0.9375rem] text-slate">{c.line2}</p>}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+            {(profile.affiliations?.length ?? 0) > 0 && (
+              <div className="flex flex-col gap-6 border-t border-rule py-9 lg:flex-row lg:items-center lg:justify-between">
+                <p className="eyebrow shrink-0 text-slate">Credentialed & affiliated with</p>
+                <ul className="flex flex-wrap items-baseline gap-x-9 gap-y-3 font-serif text-[1.35rem] text-ink/80 lg:justify-end">
+                  {profile.affiliations!.map((a) => (
+                    <li key={a}>{a}</li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </div>
         </section>
       )}
 
@@ -158,7 +175,7 @@ export default async function HomePage() {
       {featuredProcedures.length > 0 && (
         <Section
           number={pad(++n)}
-          label="Hip & knee care"
+          label="Hip & knee arthritis"
           title="Procedures"
           tone="deep"
           id="care"
@@ -168,6 +185,9 @@ export default async function HomePage() {
             {featuredProcedures.map((p, i) => (
               <li key={p._id} className="bg-paper">
                 <Link href={`/care/${clean(p.slug)}`} className="group flex h-full flex-col p-7 transition-colors hover:bg-white">
+                  {p.image && (
+                    <SanityImage image={p.image} width={480} aspect={4 / 3} sizes="(min-width: 1024px) 340px, (min-width: 640px) 45vw, 90vw" className="mb-6 h-auto w-full" />
+                  )}
                   <span className="flex items-baseline justify-between text-sm text-slate">
                     <span className="tabular-nums text-copper-dark">{pad(i + 1)}</span>
                     {p.category && <span>{PROCEDURE_CATEGORY_LABELS[clean(p.category)]}</span>}
@@ -287,7 +307,7 @@ export default async function HomePage() {
             </h2>
             {settings.appointments?.note && <p className="mt-6 max-w-[50ch] text-paper-text/80">{settings.appointments.note}</p>}
             <p className="mt-8 flex flex-wrap gap-3">
-              <SmartLink href={booking.href} className="btn btn-copper">{booking.label}</SmartLink>
+              <SmartLink href={booking.href} className="btn btn-copper">{booking.label} <span aria-hidden>→</span></SmartLink>
               {settings.appointments?.phone && (
                 <a href={telHref(settings.appointments.phone)} className="btn btn-ghost-light">Call {settings.appointments.phone}</a>
               )}

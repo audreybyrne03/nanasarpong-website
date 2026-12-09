@@ -103,6 +103,8 @@ export interface SiteSettings {
     links?: LinkValue[] | null;
   } | null;
   socialLinks?: SocialLink[] | null;
+  reviews?: { googleUrl?: string | null; heading?: string | null; text?: string | null } | null;
+  mediaLinks?: { linkedinUrl?: string | null; instagramUrl?: string | null } | null;
   footerNote?: string | null;
   medicalDisclaimer?: string | null;
   aboutPage?: PageIntro | null;
@@ -139,8 +141,16 @@ export interface Honor {
   featured?: boolean | null;
 }
 
+export interface CredentialItem {
+  institution: string;
+  line1?: string | null;
+  line2?: string | null;
+}
+
 export interface Profile {
   name: string;
+  credentialStrip?: CredentialItem[] | null;
+  affiliations?: string[] | null;
   credentials?: string | null;
   role?: string | null;
   affiliation?: string | null;

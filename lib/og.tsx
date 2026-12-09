@@ -30,10 +30,10 @@ const C = {
 async function loadFonts() {
   const dir = join(process.cwd(), "assets/fonts");
   const [serif, serifItalic, sans, sansMedium] = await Promise.all([
-    readFile(join(dir, "instrument-serif-latin-400-normal.woff")),
-    readFile(join(dir, "instrument-serif-latin-400-italic.woff")),
-    readFile(join(dir, "hanken-grotesk-latin-400-normal.woff")),
-    readFile(join(dir, "hanken-grotesk-latin-500-normal.woff")),
+    readFile(join(dir, "newsreader-latin-400-normal.woff")),
+    readFile(join(dir, "newsreader-latin-400-italic.woff")),
+    readFile(join(dir, "ibm-plex-sans-latin-400-normal.woff")),
+    readFile(join(dir, "ibm-plex-sans-latin-500-normal.woff")),
   ]);
   return [
     { name: "Serif", data: serif, weight: 300 as const, style: "normal" as const },
@@ -142,7 +142,7 @@ export async function renderCard({ kind, title, meta, byline, customImage }: Car
               alignItems: "center",
               fontFamily: "Serif",
               fontWeight: 300,
-              fontSize: Math.round(titleSize(cleanTitle) * 1.12),
+              fontSize: titleSize(cleanTitle),
               lineHeight: 1.08,
               letterSpacing: -1.2,
               color: C.ivory,

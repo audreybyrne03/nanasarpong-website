@@ -30,20 +30,18 @@ export const seedSettings: SiteSettings = {
   title: "Nana O. Sarpong, MD, MBA",
   tagline: "Hip & Knee Replacement Surgeon · New York City",
   description:
-    "Dr. Nana O. Sarpong is a fellowship-trained hip and knee replacement surgeon in New York City, joining Hospital for Special Surgery in December 2026. Robotic and mixed-reality knee replacement, anterior hip replacement, and complex revision surgery.",
+    "Dr. Nana O. Sarpong is a board-certified, fellowship-trained orthopaedic surgeon specializing in hip and knee replacement at the Hospital for Special Surgery (HSS) in New York City. Robotic and technology-assisted knee replacement, anterior hip replacement, and complex revision surgery.",
   announcement: {
-    enabled: true,
-    text: "Dr. Sarpong is joining Hospital for Special Surgery (HSS) on December 14, 2026.",
-    link: { label: "Book an appointment", url: "/appointments" },
-    showUntil: "2027-03-31",
+    enabled: false,
+    text: "",
   },
   hero: {
-    eyebrow: "Hip & Knee Replacement · Hospital for Special Surgery",
+    eyebrow: "Hip & Knee Replacement · Hospital for Special Surgery (HSS)",
     headline: "Joint replacement, engineered around you.",
     emphasis: "around you.",
     intro:
-      "Fellowship-trained in adult reconstruction, Dr. Sarpong combines robotic and mixed-reality technology with a surgeon-scientist’s attention to outcomes, helping patients return to the lives they want to live.",
-    primaryCta: { label: "Book an appointment", url: "/appointments" },
+      "Dr. Nana O. Sarpong is a board-certified, fellowship-trained orthopaedic surgeon specializing in hip and knee replacement at the Hospital for Special Surgery (HSS) in New York City. He combines robotic and technology-assisted surgery with a surgeon-scientist’s attention to outcomes, helping patients return to the lives they want to live.",
+    primaryCta: { label: "Book an appointment at HSS", url: "/appointments" },
     secondaryCta: { label: "Meet Dr. Sarpong", url: "/about" },
   },
   stats: [
@@ -59,7 +57,7 @@ export const seedSettings: SiteSettings = {
   pillars: [
     {
       title: "Technology with a purpose",
-      text: "Robotic-assisted and mixed-reality guidance are used where the evidence supports them, to plan each implant to the patient’s own anatomy.",
+      text: "Robotic and technology-assisted guidance are used where the evidence supports them, to plan each implant to the patient’s own anatomy.",
     },
     {
       title: "Evidence, measured",
@@ -71,11 +69,11 @@ export const seedSettings: SiteSettings = {
     },
   ],
   appointments: {
-    bookingUrl: "https://www.hss.edu/find-a-doctor/search?findadocflow=yes&id=21023&vt=11700000136&dept=101039007,101039006&multi=y&view=plain&drname=Dr.%20Sarpong&QueryString=Sarpong%20Nana&phone=212.774.7274",
-    bookingLabel: "Book an appointment",
+    bookingUrl: "https://www.hss.edu/profiles/doctors/nana-sarpong",
+    bookingLabel: "Book an appointment at HSS",
     phone: "212.774.7274",
     profileUrl: "https://www.hss.edu/profiles/doctors/nana-sarpong",
-    note: "Dr. Sarpong sees patients at Hospital for Special Surgery beginning December 14, 2026.",
+    note: "Dr. Sarpong sees patients at the Hospital for Special Surgery (HSS) in New York City.",
     comingSoonNote:
       "Online scheduling details for Dr. Sarpong’s HSS practice will be posted here. In the meantime, HSS’s main line can direct you to his office.",
     insuranceNote:
@@ -92,7 +90,13 @@ export const seedSettings: SiteSettings = {
     { platform: "orcid", url: "https://orcid.org/0000-0002-4574-8966" },
     { platform: "pubmed", url: "https://pubmed.ncbi.nlm.nih.gov/?term=Sarpong+NO%5BAuthor%5D" },
   ],
-  footerNote: "Hip & knee replacement surgeon, Hospital for Special Surgery, New York City.",
+  reviews: {
+    googleUrl: "https://www.google.com/maps/search/?api=1&query=Nana+O.+Sarpong+MD+Hospital+for+Special+Surgery",
+    heading: "Patient reviews",
+    text: "Read what patients say about their care with Dr. Sarpong, or share your own experience.",
+  },
+  mediaLinks: { linkedinUrl: "", instagramUrl: "" },
+  footerNote: "Board-certified, fellowship-trained hip & knee replacement surgeon at the Hospital for Special Surgery (HSS), New York City.",
   medicalDisclaimer:
     "Information on this site is educational and is not medical advice. Please consult a physician about your own condition. Do not send personal health information through this website.",
   aboutPage: {
@@ -100,7 +104,7 @@ export const seedSettings: SiteSettings = {
     intro: "Surgeon, researcher, educator and health-system leader, trained at Columbia and HSS.",
   },
   carePage: {
-    title: "Hip & Knee Care",
+    title: "Hip & Knee Arthritis",
     intro:
       "From a first consultation for arthritis to complex revision surgery, care is tailored to your anatomy, goals and activity.",
   },
@@ -112,7 +116,7 @@ export const seedSettings: SiteSettings = {
   innovationPage: {
     title: "Innovation & Industry",
     intro:
-      "Robotics, mixed reality and artificial intelligence are changing joint replacement. Dr. Sarpong studies them, teaches them, and advises the companies that build them.",
+      "Robotics, technology-assisted surgery and artificial intelligence are changing joint replacement. Dr. Sarpong studies them, teaches them, and advises the companies that build them.",
   },
   speakingPage: {
     title: "Speaking & Education",
@@ -120,7 +124,7 @@ export const seedSettings: SiteSettings = {
   },
   mediaPage: {
     title: "Media",
-    intro: "Videos, features and recognition. For interview requests, see contact details below.",
+    intro: "Videos, features, recognition and patient reviews.",
   },
   appointmentsPage: {
     title: "Appointments",
@@ -137,36 +141,52 @@ export const seedProfile: Profile = {
   name: "Nana O. Sarpong",
   credentials: "MD, MBA",
   role: "Hip & Knee Replacement Surgeon",
-  affiliation: "Hospital for Special Surgery, New York City",
+  affiliation: "Hospital for Special Surgery (HSS), New York City",
   portrait: { localSrc: "/portrait.jpg", alt: "Portrait of Dr. Nana O. Sarpong", dimensions: { width: 1544, height: 1600, aspectRatio: 0.965 } },
   shortBio:
-    "Nana O. Sarpong, MD, MBA, is a fellowship-trained orthopaedic surgeon specializing in hip and knee replacement. He joins Hospital for Special Surgery in New York City in December 2026.",
+    "Nana O. Sarpong, MD, MBA, is a board-certified, fellowship-trained orthopaedic surgeon specializing in hip and knee replacement at the Hospital for Special Surgery (HSS) in New York City.",
   bio: [
-    "Nana O. Sarpong, MD, MBA, is a fellowship-trained orthopaedic surgeon specializing in hip and knee replacement. On December 14, 2026, he joins Hospital for Special Surgery (HSS) in New York City.",
-    "Dr. Sarpong performs primary hip replacement through direct anterior and mini-posterior approaches, total and partial knee replacement, hip resurfacing, and complex primary and revision hip and knee surgery. His practice and research focus on enabling technology, including robotic-assisted and mixed-reality-guided knee replacement.",
+    "Nana O. Sarpong, MD, MBA, is a board-certified, fellowship-trained orthopaedic surgeon specializing in hip and knee replacement at the Hospital for Special Surgery (HSS) in New York City. He is an Assistant Professor of Orthopaedic Surgery at Weill Cornell Medical College.",
+    "Dr. Sarpong performs primary hip replacement through the direct anterior approach, total and partial knee replacement, and complex primary and revision hip and knee surgery. His practice and research focus on enabling technology, including robotic and technology-assisted knee replacement.",
     "He earned his Bachelor of Science in Biology, magna cum laude, at Brandeis University as a Posse Foundation Scholar, then completed a combined MD/MBA at Tufts University School of Medicine and the Brandeis Heller School, where he was elected to Alpha Omega Alpha. He completed orthopaedic surgery residency at Columbia University Irving Medical Center/NewYork-Presbyterian, serving as Executive Chief Resident, and a fellowship in Adult Reconstruction and Joint Replacement at Hospital for Special Surgery/Weill Cornell Medical Center. He is board certified by the American Board of Orthopaedic Surgery.",
     "From 2022 to 2026, Dr. Sarpong was Assistant Professor of Orthopedic Surgery at Columbia University, where he also served as Medical Director of the Inpatient Orthopedic Unit and chaired the Orthopedic Surgery Perioperative Care Value Analysis Committee. He has authored more than 80 peer-reviewed publications, leads funded research on technology in knee replacement and on the social determinants of arthritis outcomes, and serves as an Associate Editor of Medicine Orthopaedics.",
     "Dr. Sarpong is a committed educator. He received the Charles S. Neer Faculty Teacher of the Year Award, teaches at national courses including the HSS Annual Knee and Hip Course, and has mentored students, residents and fellows into careers in joint replacement. He serves on the National Board of Directors of The Posse Foundation and as Vice Chair of the American Association of Hip and Knee Surgeons Diversity Advisory Board.",
   ].join("\n\n"),
   specialties: [
-    "Direct anterior & mini-posterior hip replacement",
+    "Direct anterior & mini-posterior (STAR approach) hip replacement",
     "Robotic-assisted knee replacement",
-    "Mixed-reality-guided knee replacement",
+    "Technology-assisted knee replacement",
     "Partial knee replacement",
-    "Hip resurfacing",
     "Revision hip & knee replacement",
     "Conversion hip replacement after prior fracture surgery",
   ],
   boardCertification: "American Board of Orthopaedic Surgery (2024)",
+  credentialStrip: [
+    { institution: "HSS", line1: "Attending Orthopaedic Surgeon", line2: "Adult Reconstruction & Joint Replacement" },
+    { institution: "Weill Cornell", line1: "Assistant Professor", line2: "of Orthopaedic Surgery" },
+    { institution: "Columbia", line1: "Residency, Executive Chief Resident", line2: "Former Assistant Professor, 2022–2026" },
+    { institution: "Tufts", line1: "MD/MBA, Alpha Omega Alpha", line2: "Brandeis University, BS, magna cum laude" },
+  ],
+  affiliations: [
+    "Hospital for Special Surgery",
+    "Weill Cornell Medicine",
+    "NewYork-Presbyterian",
+    "ABOS",
+    "AAHKS",
+    "AAOS",
+  ],
   training: [
-    { years: "2008–2012", title: "BS, Biology, magna cum laude", organization: "Brandeis University", detail: "Posse Foundation Full-Tuition Leadership Scholar" },
-    { years: "2012–2016", title: "MD/MBA", organization: "Tufts University School of Medicine · Brandeis Heller School", detail: "Alpha Omega Alpha; MBA in Health Management and Policy" },
-    { years: "2016–2021", title: "Orthopaedic Surgery Residency", organization: "Columbia University Irving Medical Center / NewYork-Presbyterian", detail: "Executive Chief Resident, 2020–2021" },
-    { years: "2021–2022", title: "Fellowship, Adult Reconstruction & Joint Replacement", organization: "Hospital for Special Surgery / Weill Cornell Medical Center" },
+    { years: "2026–present", title: "Attending Orthopaedic Surgeon, Hip & Knee Replacement", organization: "Hospital for Special Surgery (HSS)", detail: "Assistant Professor of Orthopaedic Surgery, Weill Cornell Medical College" },
     { years: "2022–2026", title: "Attending Surgeon & Assistant Professor", organization: "Columbia University Irving Medical Center / NewYork-Presbyterian" },
-    { years: "2026–", title: "Hip & Knee Replacement Surgeon", organization: "Hospital for Special Surgery" },
+    { years: "2021–2022", title: "Fellowship, Adult Reconstruction & Joint Replacement", organization: "Hospital for Special Surgery / Weill Cornell Medical Center" },
+    { years: "2016–2021", title: "Orthopaedic Surgery Residency", organization: "Columbia University Irving Medical Center / NewYork-Presbyterian", detail: "Executive Chief Resident, 2020–2021" },
+    { years: "2012–2016", title: "MD/MBA", organization: "Tufts University School of Medicine · Brandeis Heller School", detail: "Alpha Omega Alpha; MBA in Health Management and Policy" },
+    { years: "2008–2012", title: "BS, Biology, magna cum laude", organization: "Brandeis University", detail: "Posse Foundation Full-Tuition Leadership Scholar" },
   ],
   appointments: [
+    { years: "2026–present", title: "Assistant Professor of Orthopaedic Surgery", organization: "Weill Cornell Medical College" },
+    { years: "2026–present", title: "Attending Orthopaedic Surgeon, Adult Reconstruction & Joint Replacement", organization: "Hospital for Special Surgery (HSS)" },
+    { years: "2026–present", title: "Attending Surgeon", organization: "NewYork-Presbyterian Hospital" },
     { years: "2022–2026", title: "Assistant Professor of Orthopedic Surgery", organization: "Columbia University College of Physicians and Surgeons" },
     { years: "2023–2026", title: "Medical Director, Inpatient Orthopedic Unit", organization: "Columbia University Irving Medical Center / NewYork-Presbyterian" },
     { years: "2024–2026", title: "Chair, Orthopedic Surgery Perioperative Care Value Analysis Committee", organization: "Columbia University Irving Medical Center / NewYork-Presbyterian" },
@@ -216,6 +236,14 @@ export const seedProfile: Profile = {
   cvUrl: "",
 };
 
+const ILLUSTRATION: Record<string, [string, string]> = {
+  "hip-replacement": ["/illustrations/total-hip.svg", "Illustration of a total hip replacement"],
+  "knee-replacement": ["/illustrations/total-knee.svg", "Illustration of a total knee replacement"],
+  "partial-knee-replacement": ["/illustrations/partial-knee.svg", "Illustration of a partial knee replacement"],
+  "revision-surgery": ["/illustrations/revision-knee.svg", "Illustration of a revision knee replacement with stemmed implants"],
+  "conversion-hip-replacement": ["/illustrations/conversion-hip.svg", "Illustration of a conversion hip replacement after prior fracture surgery"],
+};
+
 const P = (title: string, slug: string, category: string, summary: string, body: string, highlights: string[], featured = true): Procedure => ({
   _id: `procedure-${slug}`,
   title,
@@ -225,6 +253,9 @@ const P = (title: string, slug: string, category: string, summary: string, body:
   body,
   highlights,
   featured,
+  image: ILLUSTRATION[slug]
+    ? { localSrc: ILLUSTRATION[slug][0], alt: ILLUSTRATION[slug][1], dimensions: { width: 480, height: 360, aspectRatio: 4 / 3 } }
+    : null,
 });
 
 export const seedProcedures: Procedure[] = [
@@ -232,17 +263,17 @@ export const seedProcedures: Procedure[] = [
     "Total Hip Replacement",
     "hip-replacement",
     "hip",
-    "Direct anterior and mini-posterior approaches, chosen for your anatomy and activity goals.",
-    "Total hip replacement relieves pain from arthritis and other conditions by replacing the worn ball and socket of the hip with implants.\n\nDr. Sarpong performs hip replacement through both the direct anterior and mini-posterior approaches. The approach is selected for each patient based on anatomy, bone quality, prior surgery and goals, rather than a one-size-fits-all choice. Careful planning of implant size and position aims to restore leg length and hip mechanics.\n\nMany patients walk the day of surgery, and some are able to go home the same day when it is safe to do so.",
-    ["Direct anterior & mini-posterior approaches", "Patients with spinal stiffness or deformity", "Same-day discharge when appropriate"],
+    "Direct anterior and mini-posterior (STAR approach) hip replacement, chosen for your anatomy and activity goals.",
+    "Total hip replacement relieves pain from arthritis and other conditions by replacing the worn ball and socket of the hip with implants.\n\nDr. Sarpong performs hip replacement through both the direct anterior and the mini-posterior (STAR approach) approaches. The approach is selected for each patient based on anatomy, bone quality, prior surgery and goals, rather than a one-size-fits-all choice. Careful planning of implant size and position aims to restore leg length and hip mechanics.\n\nMany patients walk the day of surgery, and some are able to go home the same day when it is safe to do so.",
+    ["Direct anterior & mini-posterior (STAR) approaches", "Patients with spinal stiffness or deformity", "Same-day discharge when appropriate"],
   ),
   P(
-    "Robotic & Mixed-Reality Knee Replacement",
+    "Technology-Assisted & Robotic Knee Replacement",
     "knee-replacement",
     "knee",
-    "Total knee replacement planned to your anatomy with robotic or mixed-reality guidance.",
-    "Total knee replacement resurfaces the damaged ends of the thigh bone, shin bone and, when needed, kneecap, to relieve pain and restore function in advanced arthritis.\n\nDr. Sarpong uses enabling technology, including robotic-assisted systems and mixed-reality (augmented reality) guidance, to plan implant position and balance the knee’s soft tissues to the individual patient. He has published research on the accuracy of these systems and on how they affect recovery.\n\nThe right technique is chosen with each patient after a careful discussion of the options.",
-    ["Robotic-assisted total knee replacement", "Mixed-reality surgical guidance", "Funded research on enabling technology"],
+    "Total knee replacement planned to your anatomy with robotic and technology-assisted guidance.",
+    "Total knee replacement resurfaces the damaged ends of the thigh bone, shin bone and, when needed, kneecap, to relieve pain and restore function in advanced arthritis.\n\nDr. Sarpong uses enabling technology, including robotic-assisted systems and other technology-assisted guidance, to plan implant position and balance the knee’s soft tissues to the individual patient. He has published research on the accuracy of these systems and on how they affect recovery.\n\nThe right technique is chosen with each patient after a careful discussion of the options.",
+    ["Robotic-assisted total knee replacement", "Technology-assisted surgical guidance", "Funded research on enabling technology"],
   ),
   P(
     "Partial Knee Replacement",
@@ -251,15 +282,6 @@ export const seedProcedures: Procedure[] = [
     "For arthritis limited to one part of the knee, preserving healthy bone and ligaments.",
     "When arthritis is limited to one compartment of the knee, a partial (unicompartmental) knee replacement can replace only the damaged surface and preserve the healthy cartilage and ligaments.\n\nNot every patient is a candidate. Dr. Sarpong uses examination and imaging to determine whether partial or total knee replacement is the better option for you.",
     ["Bone- and ligament-preserving", "Careful patient selection", "Often a faster recovery"],
-  ),
-  P(
-    "Hip Resurfacing",
-    "hip-resurfacing",
-    "hip",
-    "A bone-preserving alternative to total hip replacement for selected active patients.",
-    "Hip resurfacing caps the femoral head rather than removing it, preserving more of the patient’s own bone. It may be an option for selected younger, active patients with good bone quality.\n\nDr. Sarpong will review whether resurfacing or total hip replacement is better suited to your anatomy and goals.",
-    ["Preserves femoral bone", "For selected active patients"],
-    false,
   ),
   P(
     "Revision Hip & Knee Replacement",
@@ -286,9 +308,9 @@ export const seedLocations: Location[] = [
     institution: "Main Campus, Upper East Side",
     address: "535 East 70th Street\nNew York, NY 10021",
     phone: "212.774.7274",
-    bookingUrl: "https://www.hss.edu/find-a-doctor/search?findadocflow=yes&id=21023&vt=11700000136&dept=101039007,101039006&multi=y&view=plain&drname=Dr.%20Sarpong&QueryString=Sarpong%20Nana&phone=212.774.7274",
+    bookingUrl: "",
     mapUrl: "https://maps.google.com/?q=Hospital+for+Special+Surgery+535+East+70th+Street+New+York",
-    note: "Beginning December 14, 2026.",
+    note: "",
     startDate: "2026-12-01",
   },
 ];
@@ -327,7 +349,7 @@ export const seedIndustryRoles: IndustryRole[] = [
     type: "advisory",
     years: "2023–",
     current: true,
-    description: "Surgeon input on mixed-reality technology for knee replacement.",
+    description: "Surgeon input on technology-assisted knee replacement.",
   },
   {
     _id: "industry-arpah",
@@ -351,10 +373,10 @@ export const seedIndustryRoles: IndustryRole[] = [
 export const seedInnovationProjects: InnovationProject[] = [
   {
     _id: "innovation-mixed-reality",
-    title: "Mixed reality in knee replacement",
+    title: "Technology-assisted knee replacement",
     summary:
-      "Clinical studies of a mixed-reality guidance system for total knee replacement, comparing its accuracy and operative time with robotic assistance. Supported by William J. Matheson Foundation grants (2024, 2025).",
-    technologies: ["Mixed reality", "Augmented reality", "Knee"],
+      "Clinical studies of a technology-assisted guidance system for total knee replacement, comparing its accuracy and operative time with robotic assistance. Supported by William J. Matheson Foundation grants (2024, 2025).",
+    technologies: ["Technology-assisted surgery", "Robotics", "Knee"],
     status: "Active",
     featured: true,
   },
