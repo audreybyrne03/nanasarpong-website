@@ -79,3 +79,23 @@ test("merges ORCID with CV archive and overrides without duplicates", () => {
   assert.equal(merged[0].year, 2027);
   assert.ok(countPeerReviewed(merged) >= 80);
 });
+
+import { toReviews } from "../lib/googleReviews";
+
+test("Google Places response → rating and 5-star reviews only", () => {
+  const r = toReviews({
+    rating: 4.96,
+    userRatingCount: 223,
+    googleMapsUri: "https://maps.google.com/?cid=1",
+    reviews: [
+      { rating: 5, text: { text: "Wonderful surgeon." }, relativePublishTimeDescription: "2 weeks ago", authorAttribution: { displayName: "Maria K" } },
+      { rating: 4, text: { text: "Good." } },
+      { rating: 5, text: { text: "" } },
+    ],
+  });
+  assert.equal(r?.rating, 5);
+  assert.equal(r?.count, 223);
+  assert.equal(r?.featured?.length, 1);
+  assert.equal(r?.featured?.[0].author, "Maria K");
+  assert.equal(toReviews(null), null);
+});

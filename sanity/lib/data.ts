@@ -15,6 +15,7 @@ import {
   seedSpeaking,
   seedTestimonials,
 } from "@/content/seed";
+import { withLiveReviews } from "@/lib/googleReviews";
 import { fetchOrcidWorks } from "@/lib/orcid";
 import { countPeerReviewed, mergePublications, type Publication } from "@/lib/publications";
 
@@ -50,7 +51,13 @@ function load<T>(query: string, tags: string[], fallback: T, params?: Record<str
   };
 }
 
-export const getSettings = cache(load<SiteSettings>(Q.SETTINGS_QUERY, ["siteSettings"], seedSettings));
+const getSettingsRaw = cache(load<SiteSettings>(Q.SETTINGS_QUERY, ["siteSettings"], seedSettings));
+
+/** Site settings, with the Google rating/reviews refreshed from Google when an API key is set. */
+export const getSettings = cache(async (): Promise<SiteSettings> => {
+  const settings = await getSettingsRaw();
+  return { ...settings, reviews: await withLiveReviews(settings.reviews) };
+});
 export const getProfile = cache(load<Profile>(Q.PROFILE_QUERY, ["profile"], seedProfile));
 export const getLocations = cache(load<Location[]>(Q.LOCATIONS_QUERY, ["location"], seedLocations));
 export const getProcedures = cache(load<Procedure[]>(Q.PROCEDURES_QUERY, ["procedure"], seedProcedures));

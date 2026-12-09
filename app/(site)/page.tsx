@@ -146,10 +146,16 @@ export default async function HomePage() {
             {(profile.affiliations?.length ?? 0) > 0 && (
               <div className="flex flex-col gap-6 border-t border-rule py-9 lg:flex-row lg:items-center lg:justify-between">
                 <p className="eyebrow shrink-0 text-slate">Credentialed & affiliated with</p>
-                <ul className="flex flex-wrap items-baseline gap-x-9 gap-y-3 font-serif text-[1.35rem] text-ink/80 lg:justify-end">
-                  {profile.affiliations!.map((a) => (
-                    <li key={a}>{a}</li>
-                  ))}
+                <ul className="flex flex-wrap items-center gap-x-10 gap-y-5 font-serif text-[1.35rem] text-ink/80 lg:justify-end">
+                  {profile.affiliations!.map((entry) => {
+                    const a = typeof entry === "string" ? { name: entry } : entry;
+                    const mark = a.logo && (a.logo.localSrc || a.logo.asset) ? (
+                      <SanityImage image={a.logo} width={180} sizes="180px" alt={a.name} className="h-12 w-auto max-w-[180px] object-contain" />
+                    ) : (
+                      a.name
+                    );
+                    return <li key={a.name}>{a.url ? <SmartLink href={a.url}>{mark}</SmartLink> : mark}</li>;
+                  })}
                 </ul>
               </div>
             )}
@@ -176,8 +182,8 @@ export default async function HomePage() {
       {featuredProcedures.length > 0 && (
         <Section
           number={pad(++n)}
-          label="Hip & knee arthritis"
-          title="Procedures"
+          label="Hip & knee care"
+          title="Hip & Knee Arthritis"
           tone="deep"
           id="care"
           action={<Link href="/care" className="link-quiet text-[0.9375rem]">All conditions & procedures →</Link>}

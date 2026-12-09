@@ -92,8 +92,18 @@ export const seedSettings: SiteSettings = {
     { platform: "pubmed", url: "https://pubmed.ncbi.nlm.nih.gov/?term=Sarpong+NO%5BAuthor%5D" },
   ],
   reviews: {
-    googleUrl: "https://www.google.com/search?q=nana+o+sarpong+md",
+    googleUrl: "https://share.google/Fbv2d90v0fUmMThrL",
     heading: "Patient reviews",
+    // From his Google listing (Hospital for Special Surgery), December 9, 2026. Update in Site settings.
+    rating: 5.0,
+    count: 223,
+    featured: [
+      {
+        quote:
+          "I had a wonderful experience with Dr. Nana Sarpong for my hip replacement surgery. The surgery went very well, and my recovery has been good. Dr. Sarpong is an excellent surgeon who demonstrated great skill, professionalism, and confidence…",
+        author: "Maria K.",
+      },
+    ],
     text: "Read what patients say about their care with Dr. Sarpong, or share your own experience.",
   },
   mediaLinks: { linkedinUrl: "https://www.linkedin.com/in/nana-sarpong-md-mba-83849737/", instagramUrl: "" },
@@ -105,7 +115,7 @@ export const seedSettings: SiteSettings = {
     intro: "Surgeon, researcher, educator and health-system leader, trained at Columbia and HSS.",
   },
   carePage: {
-    title: "Hip & Knee Arthritis",
+    title: "Hip & Knee Care",
     intro:
       "From a first consultation for arthritis to complex revision surgery, care is tailored to your anatomy, goals and activity.",
   },

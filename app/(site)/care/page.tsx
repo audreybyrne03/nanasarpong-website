@@ -6,7 +6,7 @@ import { sectionMetadata } from "@/lib/pageMeta";
 import { clean, PROCEDURE_CATEGORY_LABELS } from "@/lib/site";
 import { getProcedures, getSettings } from "@/sanity/lib/data";
 
-export const generateMetadata = sectionMetadata("carePage", "Hip & Knee Arthritis", "/care");
+export const generateMetadata = sectionMetadata("carePage", "Hip & Knee Care", "/care");
 
 export default async function CarePage() {
   const [settings, procedures] = await Promise.all([getSettings(), getProcedures()]);
@@ -19,7 +19,7 @@ export default async function CarePage() {
 
   return (
     <>
-      <PageHeader eyebrow="Patients" title={page?.title || "Hip & Knee Arthritis"} intro={page?.intro} />
+      <PageHeader eyebrow="Hip & Knee Arthritis" title={page?.title || "Hip & Knee Care"} intro={page?.intro} />
       {groups.map((g, gi) => (
         <Section key={g.key} number={String(gi + 1).padStart(2, "0")} label={g.label} tone={gi % 2 ? "deep" : "paper"} id={g.key}>
           <ul className="grid gap-x-10 gap-y-12 md:grid-cols-2">

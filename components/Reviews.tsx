@@ -37,11 +37,11 @@ export function GoogleReviews({ reviews, tone = "ink", limit = 3 }: { reviews?: 
         </div>
       )}
       {featured.length > 0 && (
-        <ul className={`mt-8 border-t pt-7 ${onInk ? "space-y-7 border-ink-line" : "grid gap-10 border-rule md:grid-cols-3"}`}>
+        <ul className={`mt-8 border-t pt-7 ${onInk ? "space-y-7 border-ink-line" : `grid gap-10 border-rule ${featured.length >= 3 ? "md:grid-cols-3" : featured.length === 2 ? "md:grid-cols-2" : "max-w-3xl"}`}`}>
           {featured.map((r, i) => (
             <li key={i}>
               <Stars rating={5} className={`text-sm ${onInk ? "text-copper-light" : "text-copper"}`} />
-              <blockquote className="mt-2 font-serif text-xl leading-snug">“{r.quote}”</blockquote>
+              <blockquote className={`mt-2 font-serif leading-snug ${!onInk && featured.length === 1 ? "text-2xl md:text-3xl" : "text-xl"}`}>“{r.quote}”</blockquote>
               <p className={`mt-2 text-sm ${muted}`}>
                 {[r.author, r.date, "via Google"].filter(Boolean).join(" · ")}
               </p>

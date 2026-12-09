@@ -2,7 +2,7 @@ import { stegaClean } from "next-sanity";
 
 export const NAV_ITEMS = [
   { href: "/about", label: "About" },
-  { href: "/care", label: "Hip & Knee Arthritis" },
+  { href: "/care", label: "Hip & Knee Care" },
   { href: "/research", label: "Research" },
   { href: "/innovation", label: "Innovation" },
   { href: "/speaking", label: "Speaking" },

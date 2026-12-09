@@ -3,7 +3,7 @@ import { defineArrayMember, defineField, defineType } from "sanity";
 
 const PAGES = [
   ["aboutPage", "About page"],
-  ["carePage", "Hip & Knee Arthritis page"],
+  ["carePage", "Hip & Knee Care page"],
   ["researchPage", "Research page"],
   ["innovationPage", "Innovation page"],
   ["speakingPage", "Speaking page"],

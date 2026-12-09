@@ -29,7 +29,7 @@ export function SanityImage({ image, width, aspect, sizes, className, priority, 
         height={Math.round(width / ratio)}
         sizes={sizes}
         alt={alt ?? local.alt ?? ""}
-        className={`${className ?? ""} object-cover`}
+        className={className?.includes("object-contain") ? className : `object-cover ${className ?? ""}`}
         priority={priority}
       />
     );

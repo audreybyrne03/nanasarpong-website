@@ -13,5 +13,6 @@ export async function GET(req: NextRequest) {
     return NextResponse.json({ message: "Invalid or missing secret" }, { status: 401 });
   }
   revalidateTag("orcid", "max");
+  revalidateTag("google-reviews", "max");
   return NextResponse.json({ refreshed: true, note: "Publications will be re-fetched from ORCID on the next page view." });
 }

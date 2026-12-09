@@ -155,10 +155,17 @@ export interface CredentialItem {
   line2?: string | null;
 }
 
+export interface Affiliation {
+  name: string;
+  logo?: SanityImage | null;
+  url?: string | null;
+}
+
 export interface Profile {
   name: string;
   credentialStrip?: CredentialItem[] | null;
-  affiliations?: string[] | null;
+  /** Plain names, or { name, logo, url } to show a logo. */
+  affiliations?: (string | Affiliation)[] | null;
   credentials?: string | null;
   role?: string | null;
   affiliation?: string | null;

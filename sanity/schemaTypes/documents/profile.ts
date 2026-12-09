@@ -76,10 +76,22 @@ export const profile = defineType({
     }),
     defineField({
       name: "affiliations",
-      title: "“Credentialed & affiliated with” names",
+      title: "“Credentialed & affiliated with” logos",
       type: "array",
       group: "career",
-      of: [defineArrayMember({ type: "string" })],
+      description: "Upload each organization’s official logo (a transparent PNG or SVG works best). Without a logo the name is shown in text.",
+      of: [
+        defineArrayMember({
+          type: "object",
+          name: "affiliation",
+          fields: [
+            defineField({ name: "name", title: "Organization", type: "string", validation: (r) => r.required() }),
+            defineField({ name: "logo", title: "Logo", type: "figure" }),
+            defineField({ name: "url", title: "Link (optional)", type: "url" }),
+          ],
+          preview: { select: { title: "name", media: "logo" } },
+        }),
+      ],
     }),
     timeline("training", "Education & training", "Shown on the About page in this order — put the most recent first."),
     timeline("appointments", "Academic & hospital appointments"),

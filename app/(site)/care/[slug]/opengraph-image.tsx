@@ -16,8 +16,8 @@ export default async function Image({ params }: { params: Promise<{ slug: string
   ]);
   const procedure = fetched ?? seedProcedures.find((p) => p.slug === slug);
   return renderCard({
-    kind: "Hip & Knee Arthritis",
-    title: procedure?.title || "Hip & Knee Arthritis",
+    kind: "Hip & Knee Care",
+    title: procedure?.title || "Hip & Knee Care",
     meta: procedure?.summary,
     byline,
     customImage: procedure?.seo?.ogImage,
