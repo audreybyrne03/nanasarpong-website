@@ -87,15 +87,16 @@ export const seedSettings: SiteSettings = {
   },
   socialLinks: [
     { platform: "website", url: "https://www.hss.edu/profiles/doctors/nana-sarpong", label: "HSS profile" },
+    { platform: "linkedin", url: "https://www.linkedin.com/in/nana-sarpong-md-mba-83849737/" },
     { platform: "orcid", url: "https://orcid.org/0000-0002-4574-8966" },
     { platform: "pubmed", url: "https://pubmed.ncbi.nlm.nih.gov/?term=Sarpong+NO%5BAuthor%5D" },
   ],
   reviews: {
-    googleUrl: "https://www.google.com/maps/search/?api=1&query=Nana+O.+Sarpong+MD+Hospital+for+Special+Surgery",
+    googleUrl: "https://www.google.com/search?q=nana+o+sarpong+md",
     heading: "Patient reviews",
     text: "Read what patients say about their care with Dr. Sarpong, or share your own experience.",
   },
-  mediaLinks: { linkedinUrl: "", instagramUrl: "" },
+  mediaLinks: { linkedinUrl: "https://www.linkedin.com/in/nana-sarpong-md-mba-83849737/", instagramUrl: "" },
   footerNote: "Board-certified, fellowship-trained hip & knee replacement surgeon at the Hospital for Special Surgery (HSS), New York City.",
   medicalDisclaimer:
     "Information on this site is educational and is not medical advice. Please consult a physician about your own condition. Do not send personal health information through this website.",
