@@ -92,7 +92,7 @@ export const seedSettings: SiteSettings = {
     { platform: "pubmed", url: "https://pubmed.ncbi.nlm.nih.gov/?term=Sarpong+NO%5BAuthor%5D" },
   ],
   reviews: {
-    googleUrl: "https://share.google/Fbv2d90v0fUmMThrL",
+    googleUrl: "https://www.google.com/maps/place/Nana+Sarpong,+MD,+MBA/@40.765048,-73.9554873,17z/data=!3m2!4b1!5s0x8798f1ee3aba7917:0xad09147259bf460e!4m6!3m5!1s0x89c2f757b166ddad:0xa06473ddb2a1a262!8m2!3d40.765048!4d-73.9529124!16s%2Fg%2F11tdxmst84?hl=en",
     heading: "Patient reviews",
     // From his Google listing (Hospital for Special Surgery), December 9, 2026. Update in Site settings.
     rating: 5.0,
