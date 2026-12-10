@@ -98,7 +98,8 @@ export default async function ResearchPage() {
         src="/photos/aahks-2026-ambient-ai.jpg"
         alt="Slide citing the ambient AI documentation study by Byrne, Arami, Redler, Cooper and Sarpong, shown on the main stage at the AAHKS 2026 Annual Meeting"
         eyebrow="AAHKS Annual Meeting 2026"
-        title="Our ambient AI research, highlighted on the main stage."
+        title="Ambient AI research, highlighted on the main stage."
+        text="“Ambient AI Documentation Restores Physician Presence: Patient Perceptions of DAX Copilot in an Academic Outpatient Orthopaedic Clinic.” Byrne AR, Arami R, Redler LH, Cooper HJ, Sarpong NO (senior author)."
         position="50% 45%"
       />
 

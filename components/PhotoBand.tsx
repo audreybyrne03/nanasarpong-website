@@ -11,6 +11,7 @@ export function PhotoBand({
   alt,
   eyebrow,
   title,
+  text,
   link,
   position = "50% 50%",
   height = "h-[62svh] min-h-[380px] max-h-[720px]",
@@ -20,6 +21,8 @@ export function PhotoBand({
   alt: string;
   eyebrow?: string;
   title?: string;
+  /** Short supporting line under the title. */
+  text?: string;
   link?: { href: string; label: string };
   position?: string;
   height?: string;
@@ -34,6 +37,7 @@ export function PhotoBand({
         <div className="reveal absolute inset-x-0 bottom-0 mx-auto max-w-6xl px-6 pb-10 md:px-10 md:pb-14">
           {eyebrow && <p className="eyebrow text-copper-light">{eyebrow}</p>}
           {title && <p className="mt-4 max-w-[22ch] font-serif text-4xl leading-[1.05] md:text-6xl">{title}</p>}
+          {text && <p className="mt-5 max-w-[62ch] text-[0.9375rem] leading-relaxed text-paper-text/85">{text}</p>}
           {link && (
             <SmartLink href={link.href} className="btn btn-ghost-light mt-7">
               {link.label} <span aria-hidden>→</span>
