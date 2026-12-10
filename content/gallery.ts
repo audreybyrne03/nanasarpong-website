@@ -36,9 +36,9 @@ export const patientReels = {
 /**
  * Photos of Dr. Sarpong with patients. These are only shown once each
  * patient's written permission to appear on this website has been confirmed.
- * Flip to `true` after confirming.
+ * Consent confirmed by Dr. Sarpong (Dec 2026).
  */
-export const PATIENT_PHOTOS_CONSENT_CONFIRMED = false;
+export const PATIENT_PHOTOS_CONSENT_CONFIRMED = true;
 
 export const patientPhotos: SlidePhoto[] = [
   { src: "/photos/patient-1.jpg", alt: "Dr. Sarpong shaking hands with a patient in clinic" },
