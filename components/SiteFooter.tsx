@@ -10,7 +10,7 @@ export function SiteFooter({ settings, profile, booking }: { settings: SiteSetti
   const year = new Date().getFullYear();
   const links = settings.socialLinks ?? [];
   return (
-    <footer className="border-t border-ink-line bg-ink text-paper-text">
+    <footer className="bg-ink text-paper-text">
       <div className="mx-auto max-w-6xl px-6 pb-10 pt-16 md:px-10">
         <div className="grid gap-12 md:grid-cols-12">
           <div className="md:col-span-6">
@@ -26,9 +26,6 @@ export function SiteFooter({ settings, profile, booking }: { settings: SiteSetti
               </span>
             </Link>
             {settings.footerNote && <p className="mt-6 max-w-[40ch] text-paper-text/75">{settings.footerNote}</p>}
-            <p className="mt-6">
-              <SmartLink href={booking.href} className="btn btn-copper">{booking.label} <span aria-hidden>→</span></SmartLink>
-            </p>
           </div>
           <nav aria-label="Footer" className="md:col-span-3">
             <p className="eyebrow text-copper-light">Explore</p>
@@ -54,7 +51,7 @@ export function SiteFooter({ settings, profile, booking }: { settings: SiteSetti
           )}
         </div>
         {settings.medicalDisclaimer && (
-          <p className="mt-14 max-w-[90ch] border-t border-ink-line pt-6 text-sm leading-relaxed text-paper-text/60">{settings.medicalDisclaimer}</p>
+          <p className="mt-14 max-w-[90ch] text-sm leading-relaxed text-paper-text/60">{settings.medicalDisclaimer}</p>
         )}
         <p className="mt-4 text-sm text-paper-text/50">© {year} {profile.name}{profile.credentials ? `, ${profile.credentials}` : ""}</p>
       </div>

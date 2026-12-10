@@ -385,7 +385,7 @@ export default async function HomePage() {
 
       {/* Appointments --------------------------------------------------- */}
       <section className="bg-ink text-paper" aria-labelledby="visit-title">
-        <div className="mx-auto grid max-w-6xl gap-10 px-6 py-16 md:grid-cols-12 md:px-10 md:py-24">
+        <div className="mx-auto grid max-w-6xl gap-10 px-6 pb-4 pt-16 md:grid-cols-12 md:px-10 md:pb-6 md:pt-24">
           <div className="md:col-span-7">
             <p className="eyebrow text-copper-light">Appointments</p>
             <h2 id="visit-title" className="mt-4 text-4xl leading-[1.05] md:text-6xl">
