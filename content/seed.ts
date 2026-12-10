@@ -204,7 +204,7 @@ export const seedProfile: Profile = {
   ],
   recognitionLogos: [
     { name: "Castle Connolly Top Doctors", caption: "Top Doctors · 2026", logo: { localSrc: "/logos/castle-connolly-top-doctors.png", alt: "Castle Connolly Top Doctors", dimensions: { width: 422, height: 111, aspectRatio: 422/111 } } },
-    { name: "New York Magazine Best Doctors", caption: "Best Doctors · 2026", logo: { localSrc: "/logos/nymag-top-doctors-2026.png", alt: "New York Magazine Best Doctors", dimensions: { width: 301, height: 166, aspectRatio: 301/166 } } },
+    { name: "New York Magazine Best Doctors", caption: "Best Doctors · 2026", logo: { localSrc: "/logos/nymag-logo.png", alt: "New York Magazine Best Doctors", dimensions: { width: 224, height: 64, aspectRatio: 224/64 } } },
     { name: "New York Super Doctors", caption: "Rising Stars · 2023–present", logo: { localSrc: "/logos/super-doctors.png", alt: "New York Super Doctors", dimensions: { width: 388, height: 85, aspectRatio: 388/85 } } },
   ],
   affiliations: [
