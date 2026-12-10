@@ -100,13 +100,13 @@ export const seedSettings: SiteSettings = {
     featured: [
       {
         quote:
-          "At age 85 I had found myself limited in my ability to function well on a daily basis… I was fortunate to find Dr. Sarpong, a young, intelligent and insightful surgeon to advise and best treat my condition… At this point, two months post the surgery I am fully able to engage in my daily life pain free! Thank you Dr. Sarpong for your skill and caring.",
+          "At age 85 I had found myself limited in my ability to function well on a daily basis. A diagnose of arthritis of my left hip identified the cause of my pain and physical discomfort. I was fortunate to find Dr. Sarpong, a young, intelligent and insightful surgeon to advise and best treat my condition. He recommended hip replacement surgery and along with his knowledge staff fully prepared me for replacement surgery. At this point, two months post the surgery I am fully able to engage in my daily life pain free! Thank you Dr. Sarpong for your skill and caring.",
         author: "George A.",
         procedure: "Hip replacement",
       },
       {
         quote:
-          "Dr. Nana Sarpong is an outstanding orthopedic surgeon. My mother had hip replacement surgery, and the results have been amazing. She is doing very well, and the pain she had before the surgery is gone. He is not only highly skilled but also incredibly kind, patient, and compassionate.",
+          "Dr. Nana Sarpong is an outstanding orthopedic surgeon. My mother had hip replacement surgery, and the results have been amazing. She is doing very well, and the pain she had before the surgery is gone. He is not only highly skilled but also incredibly kind, patient, and compassionate. He took the time to answer all of our questions and made us feel comfortable throughout the entire process.",
         author: "Jenniffer M.",
         procedure: "Hip replacement",
       },
@@ -118,13 +118,13 @@ export const seedSettings: SiteSettings = {
       },
       {
         quote:
-          "Dr.Sarpong is a Fabulous person and the greatest surgeon. He took his time to explain the procedure pre and post operation, I had Knee replacement surgery… Highly recommended him to anyone looking for skilled Surgeon.",
+          "Dr.Sarpong is a Fabulous person and the greatest surgeon. He took his time to explain the procedure pre and post operation, I had Knee replacement surgery. I've been in pain for 4 years. I have been healing just as his stated. It's been three months since my surgery, and I have to pain. Still a little swollen, and that's excepted. However with physical therapy and Dr. Sarpong instructions I'm healing well. Highly recommended him to anyone looking for skilled Surgeon.",
         author: "R. H.",
         procedure: "Knee replacement",
       },
       {
         quote:
-          "Dr. Sarpong is amazing. He explained my procedure in detail, answered all my questions and made me feel at ease. His team is great as well and checked in on me several times during my recovery.",
+          "Dr. Sarpong is amazing. He explained my procedure in detail, answered all my questions and made me feel at ease. His team is great as well and checked in on me several times during my recovery. He promised me a small dainty scar and he delivered! Dr. Sarpong always has a smile and is genuinely happy to see you and invested in how you’re doing.",
         author: "Denise G.",
       },
     ],
