@@ -65,7 +65,7 @@ export function Section({
   return (
     <section id={id} aria-labelledby={id ? `${id}-title` : undefined} className={bg}>
       <div className="mx-auto max-w-6xl px-6 py-16 md:px-10 md:py-24">
-        <div className="flex flex-wrap items-end justify-between gap-6">
+        <div className="reveal flex flex-wrap items-end justify-between gap-6">
           <div>
             <p className={`eyebrow ${labelColor}`}>
               {number && <span className="mr-3 tabular-nums">{number}</span>}
@@ -75,7 +75,7 @@ export function Section({
           </div>
           {action}
         </div>
-        <div className="mt-10 md:mt-14">{children}</div>
+        <div className="reveal mt-10 md:mt-14">{children}</div>
       </div>
     </section>
   );

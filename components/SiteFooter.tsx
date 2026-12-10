@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 
 import { NAV_ITEMS, socialLabel } from "@/lib/site";
@@ -12,12 +13,19 @@ export function SiteFooter({ settings, profile, booking }: { settings: SiteSetti
     <footer className="border-t border-ink-line bg-ink text-paper-text">
       <div className="mx-auto max-w-6xl px-6 pb-10 pt-16 md:px-10">
         <div className="grid gap-12 md:grid-cols-12">
-          <div className="md:col-span-5">
-            <p className="font-serif text-3xl text-paper">
-              {profile.name}
-              {profile.credentials && <span className="ml-2 align-middle font-sans text-xs font-medium tracking-[0.12em] text-copper-light">{profile.credentials}</span>}
-            </p>
-            {settings.footerNote && <p className="mt-3 max-w-[40ch] text-paper-text/75">{settings.footerNote}</p>}
+          <div className="md:col-span-6">
+            <Link href="/" className="flex items-center gap-5" aria-label={`${profile.name} home`}>
+              <Image src="/brand/nos-mark-reversed.png" alt="" width={336} height={134} unoptimized className="h-12 w-auto md:h-14" />
+              <span aria-hidden className="h-12 w-px shrink-0 bg-paper-text/25" />
+              <span className="leading-tight">
+                <span className="block font-serif text-[1.35rem] sm:whitespace-nowrap sm:text-[1.5rem] text-paper">
+                  {profile.name}
+                  {profile.credentials && <span className="ml-2 align-middle font-sans text-xs font-medium tracking-[0.12em] text-copper-light">{profile.credentials}</span>}
+                </span>
+                <span className="mt-1 block text-[0.6875rem] font-medium uppercase tracking-[0.22em] text-paper-text/60">Hip &amp; Knee Replacement</span>
+              </span>
+            </Link>
+            {settings.footerNote && <p className="mt-6 max-w-[40ch] text-paper-text/75">{settings.footerNote}</p>}
             <p className="mt-6">
               <SmartLink href={booking.href} className="btn btn-copper">{booking.label} <span aria-hidden>→</span></SmartLink>
             </p>
@@ -33,7 +41,7 @@ export function SiteFooter({ settings, profile, booking }: { settings: SiteSetti
             </ul>
           </nav>
           {links.length > 0 && (
-            <div className="md:col-span-4">
+            <div className="md:col-span-3">
               <p className="eyebrow text-copper-light">Profiles</p>
               <ul className="mt-4 space-y-2">
                 {links.map((link) => (

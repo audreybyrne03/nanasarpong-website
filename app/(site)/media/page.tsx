@@ -1,3 +1,4 @@
+import { PhotoBand } from "@/components/PhotoBand";
 import { GoogleReviews, ReviewCards } from "@/components/Reviews";
 import { EmptyNote, Section } from "@/components/PageHeader";
 import { RichText } from "@/components/RichText";
@@ -128,6 +129,7 @@ export default async function MediaPage() {
           </ul>
         )}
       </Section>
+      <PhotoBand src="/photos/speaking-microphone.jpg" alt="Dr. Sarpong speaking into a microphone" eyebrow="In the media" title="Joint replacement, explained." position="60% 40%" />
       <Section number={pad()} label="Videos, features & recognition" id="media">
         <div>
           <div>

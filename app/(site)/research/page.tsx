@@ -1,5 +1,7 @@
-import { PageHeader, Section } from "@/components/PageHeader";
-import { PhotoSlideshow } from "@/components/PhotoSlideshow";
+import { Section } from "@/components/PageHeader";
+import { PhotoBand } from "@/components/PhotoBand";
+import { RichText } from "@/components/RichText";
+import { ImmersiveHero } from "@/components/Slides";
 import { researchPhotos } from "@/content/gallery";
 import { PublicationCitation } from "@/components/PublicationCitation";
 import { PublicationsBrowser } from "@/components/PublicationsBrowser";
@@ -20,13 +22,14 @@ export default async function ResearchPage() {
 
   return (
     <>
-      <PageHeader
+      <ImmersiveHero
+        photos={researchPhotos}
+        label="Dr. Sarpong presenting research"
         eyebrow="Research"
         title={page?.title || "Research & Publications"}
-        intro={page?.intro}
-        aside={<PhotoSlideshow photos={researchPhotos} label="Dr. Sarpong presenting research" preloadFirst />}
+        intro={page?.intro ? <RichText value={page.intro} className="prose-on-ink" /> : undefined}
       >
-        <dl className="mt-12 flex flex-wrap gap-x-10 gap-y-6">
+        <dl className="mt-10 flex flex-wrap items-end gap-x-10 gap-y-6">
           <div className="flex flex-col border-l border-copper/60 pl-5">
             <dt className="text-sm text-paper-text/70">Peer-reviewed publications</dt>
             <dd className="order-first font-serif text-5xl tabular-nums">{count}</dd>
@@ -50,7 +53,7 @@ export default async function ResearchPage() {
             </dd>
           </div>
         </dl>
-      </PageHeader>
+      </ImmersiveHero>
 
       {featured.length > 0 && (
         <Section number="01" label="Selected publications" tone="deep" id="selected">
@@ -63,6 +66,14 @@ export default async function ResearchPage() {
           </ol>
         </Section>
       )}
+
+      <PhotoBand
+        src="/photos/aaos-annual-meeting.jpg"
+        alt="Dr. Sarpong at the AAOS 2023 Annual Meeting"
+        eyebrow="From the lab to the lectern"
+        title="Evidence that shapes how joint replacement is done."
+        position="50% 40%"
+      />
 
       {(grants.length > 0 || chapters.length > 0) && (
         <Section number={featured.length ? "02" : "01"} label="Funded research & textbook chapters" id="grants">

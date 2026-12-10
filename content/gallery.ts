@@ -1,4 +1,4 @@
-import type { SlidePhoto } from "@/components/PhotoSlideshow";
+import type { SlidePhoto } from "@/components/Slides";
 
 /** Research page header: podium and panel photos. */
 export const researchPhotos: SlidePhoto[] = [

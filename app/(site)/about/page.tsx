@@ -1,3 +1,4 @@
+import { PhotoBand } from "@/components/PhotoBand";
 import { PageHeader, Section } from "@/components/PageHeader";
 import { RichText } from "@/components/RichText";
 import { SanityImage } from "@/components/SanityImage";
@@ -106,6 +107,7 @@ export default async function AboutPage() {
           </div>
         </Section>
       )}
+      <PhotoBand src="/photos/gala-remarks.jpg" alt="Dr. Sarpong giving remarks at an evening event" eyebrow="Leadership & service" title="Building a field that reaches every patient." />
       {(profile.honors?.length ?? 0) > 0 && (
         <Section number={pad()} label="Honors & awards" tone="deep" id="honors">
           <ul className="grid gap-x-10 gap-y-6 md:grid-cols-2">

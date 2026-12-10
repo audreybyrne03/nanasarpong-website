@@ -168,3 +168,59 @@
 @media (prefers-reduced-motion: reduce) {
   .hero-line, .hero-after, .hero-rule { animation: none; }
 }
+
+/* Slideshows ------------------------------------------------------------ */
+@keyframes kenburns {
+  from { transform: scale(1.02) translate3d(0, 0, 0); }
+  to { transform: scale(1.14) translate3d(-1.5%, -1%, 0); }
+}
+@keyframes kenburns-alt {
+  from { transform: scale(1.14) translate3d(1.5%, 0, 0); }
+  to { transform: scale(1.02) translate3d(0, 1%, 0); }
+}
+.kenburns { animation: kenburns 16s ease-in-out infinite alternate; will-change: transform; }
+.kenburns-alt { animation-name: kenburns-alt; }
+@keyframes slide-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+.slide-progress { animation: slide-progress linear both; }
+
+/* Scroll reveal (progressive enhancement) -------------------------------- */
+@supports (animation-timeline: view()) {
+  @keyframes reveal-up {
+    from { opacity: 0; transform: translateY(2.5rem); }
+    to { opacity: 1; transform: none; }
+  }
+  .reveal {
+    animation: reveal-up linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 28%;
+  }
+  @keyframes recede {
+    to { transform: scale(0.94); filter: brightness(0.55); }
+  }
+  .story-recede {
+    animation: recede linear both;
+    animation-timeline: view();
+    animation-range: exit 0% exit 100%;
+  }
+  @keyframes parallax {
+    from { transform: translateY(-12%) scale(1.15); }
+    to { transform: translateY(12%) scale(1.15); }
+  }
+  .parallax-img {
+    animation: parallax linear both;
+    animation-timeline: view();
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kenburns, .reveal, .story-recede, .parallax-img, .slide-progress { animation: none !important; }
+}
+.hero-word {
+  display: inline-block;
+  animation: rise 0.9s var(--ease-editorial) both;
+  animation-delay: calc(0.15s + var(--line, 0) * 0.1s);
+}
+@media (prefers-reduced-motion: reduce) { .hero-word { animation: none; } }

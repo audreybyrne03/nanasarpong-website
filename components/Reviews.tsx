@@ -61,14 +61,14 @@ export function GoogleReviews({ reviews, tone = "ink", limit = 3 }: { reviews?: 
 }
 
 /** Homepage version: review cards in a grid with a rating footer (edebbi-style). */
-export function ReviewCards({ reviews, limit = 6 }: { reviews?: ReviewsData | null; limit?: number }) {
+export function ReviewCards({ reviews, limit = 6, layout = "grid" }: { reviews?: ReviewsData | null; limit?: number; layout?: "grid" | "stack" }) {
   const featured = (reviews?.featured ?? []).slice(0, limit);
   const rating = reviews?.rating ?? null;
   if (!rating && !featured.length) return null;
   return (
     <div>
       {featured.length > 0 && (
-        <ul className={`grid gap-6 ${featured.length >= 3 ? "md:grid-cols-2 lg:grid-cols-3" : featured.length === 2 ? "md:grid-cols-2" : "max-w-2xl"}`}>
+        <ul className={`grid gap-6 ${layout === "stack" ? "" : featured.length >= 3 ? "md:grid-cols-2 lg:grid-cols-3" : featured.length === 2 ? "md:grid-cols-2" : "max-w-2xl"}`}>
           {featured.map((r, i) => (
             <li key={i} className="flex flex-col border border-rule bg-paper p-7">
               <blockquote className="flex-1 font-serif text-[1.2rem] leading-snug">“{r.quote}”</blockquote>

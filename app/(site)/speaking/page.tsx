@@ -1,5 +1,7 @@
-import { EmptyNote, PageHeader, Section } from "@/components/PageHeader";
-import { PhotoSlideshow } from "@/components/PhotoSlideshow";
+import { EmptyNote, Section } from "@/components/PageHeader";
+import { PhotoBand } from "@/components/PhotoBand";
+import { RichText } from "@/components/RichText";
+import { ImmersiveHero } from "@/components/Slides";
 import { speakingPhotos } from "@/content/gallery";
 import { SmartLink } from "@/components/SmartLink";
 import { sectionMetadata } from "@/lib/pageMeta";
@@ -41,20 +43,21 @@ export default async function SpeakingPage() {
 
   return (
     <>
-      <PageHeader
+      <ImmersiveHero
+        photos={speakingPhotos}
+        label="Dr. Sarpong teaching and giving talks"
         eyebrow="Speaking"
         title={page?.title || "Speaking & Education"}
-        intro={page?.intro}
-        aside={<PhotoSlideshow photos={speakingPhotos} label="Dr. Sarpong teaching and giving talks" preloadFirst />}
+        intro={page?.intro ? <RichText value={page.intro} className="prose-on-ink" /> : undefined}
       >
-        <p className="mt-10">
+        <p className="mt-8">
           {email ? (
             <SmartLink href={`mailto:${email}?subject=Speaking%20request`} className="btn btn-copper">Invite Dr. Sarpong to speak</SmartLink>
           ) : (
             <SmartLink href="/appointments#contact" className="btn btn-ghost-light">Speaking requests</SmartLink>
           )}
         </p>
-      </PageHeader>
+      </ImmersiveHero>
 
       <Section number={pad()} label="Upcoming" id="upcoming">
         {upcoming.length ? (
@@ -63,6 +66,13 @@ export default async function SpeakingPage() {
           <EmptyNote>New engagements will be listed here.</EmptyNote>
         )}
       </Section>
+      <PhotoBand
+        src="/photos/talk-value-based-care.jpg"
+        alt="Dr. Sarpong giving a talk on value-based care"
+        eyebrow="Speaking & education"
+        title="Teaching surgeons, residents and care teams."
+        position="40% 55%"
+      />
       {talks.length > 0 && (
         <Section number={pad()} label="Invited lectures & panels" tone="deep" id="lectures">
           <ol className="divide-y divide-rule border-y border-rule">{talks.map((i) => <Item key={i._id} item={i} />)}</ol>

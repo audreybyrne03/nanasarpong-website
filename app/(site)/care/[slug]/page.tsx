@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
+import { ImplantSpinner } from "@/components/ImplantSpinner";
 import { RichText } from "@/components/RichText";
 import { SanityImage } from "@/components/SanityImage";
 import { SmartLink } from "@/components/SmartLink";
@@ -9,6 +10,8 @@ import { bookingLink } from "@/lib/booking";
 import { buildMetadata } from "@/lib/metadata";
 import { clean, DEFAULT_SITE_TITLE, PROCEDURE_CATEGORY_LABELS } from "@/lib/site";
 import { getProcedure, getProcedures, getSettings } from "@/sanity/lib/data";
+
+const SPIN_MODELS = new Set(["hip-replacement", "knee-replacement", "partial-knee-replacement", "revision-surgery", "conversion-hip-replacement"]);
 
 export async function generateStaticParams() {
   return (await getProcedures()).map((p) => ({ slug: clean(p.slug) }));
@@ -53,7 +56,11 @@ export default async function ProcedurePage(props: PageProps<"/care/[slug]">) {
       </header>
       <div className="mx-auto grid max-w-6xl gap-12 px-6 py-16 md:grid-cols-12 md:px-10 md:py-20">
         <div className="md:col-span-8">
-          {procedure.image && <SanityImage image={procedure.image} width={480} sizes="360px" className="mb-10 h-auto w-full max-w-[22rem]" />}
+          {SPIN_MODELS.has(clean(procedure.slug) ?? "") ? (
+            <ImplantSpinner slug={clean(procedure.slug)!} alt={procedure.image?.alt || `3D model of ${procedure.title}`} className="mb-12 max-w-[34rem]" />
+          ) : (
+            procedure.image && <SanityImage image={procedure.image} width={480} sizes="360px" className="mb-10 h-auto w-full max-w-[22rem]" />
+          )}
           <RichText value={procedure.body} className="prose-editorial" />
         </div>
         <aside className="space-y-10 md:col-span-4">
