@@ -215,7 +215,22 @@
   }
 }
 
+@supports (animation-timeline: view()) {
+  @keyframes reveal-side {
+    from { opacity: 0; transform: translate3d(3rem, 1.5rem, 0) rotate(1.2deg); }
+    to { opacity: 1; transform: none; }
+  }
+  .reveal-side {
+    animation: reveal-side linear both;
+    animation-timeline: view();
+    animation-range: entry calc(var(--d, 0) * 6%) cover calc(22% + var(--d, 0) * 6%);
+  }
+}
+.reveal-side { transition: transform 0.4s var(--ease-editorial), box-shadow 0.4s; }
+.reveal-side:hover { box-shadow: 0 30px 60px -30px rgba(14, 26, 43, 0.55); }
+
 @media (prefers-reduced-motion: reduce) {
+  .reveal-side { animation: none !important; }
   .kenburns, .reveal, .story-recede, .parallax-img, .slide-progress { animation: none !important; }
 }
 .hero-word {
