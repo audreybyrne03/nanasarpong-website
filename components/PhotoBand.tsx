@@ -14,6 +14,7 @@ export function PhotoBand({
   link,
   position = "50% 50%",
   height = "h-[62svh] min-h-[380px] max-h-[720px]",
+  parallax = true,
 }: {
   src: string;
   alt: string;
@@ -22,10 +23,12 @@ export function PhotoBand({
   link?: { href: string; label: string };
   position?: string;
   height?: string;
+  /** Turn off the scroll drift when faces sit near the edge of the photo. */
+  parallax?: boolean;
 }) {
   return (
     <section aria-label={title || alt} className={`relative isolate overflow-hidden bg-ink text-paper ${height}`}>
-      <Image src={src} alt={alt} fill sizes="100vw" className="parallax-img object-cover" style={{ objectPosition: position }} />
+      <Image src={src} alt={alt} fill sizes="100vw" className={`${parallax ? "parallax-img " : ""}object-cover`} style={{ objectPosition: position }} />
       <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/25 to-ink/10" />
       {(title || eyebrow) && (
         <div className="reveal absolute inset-x-0 bottom-0 mx-auto max-w-6xl px-6 pb-10 md:px-10 md:pb-14">

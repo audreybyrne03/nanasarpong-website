@@ -156,7 +156,8 @@ export default async function CarePage() {
                 alt="Dr. Sarpong with a patient in clinic"
                 eyebrow="Your plan"
                 title="Every recommendation starts with a conversation."
-                position="50% 30%"
+                position="50% 12%"
+                parallax={false}
                 link={{ href: booking.href, label: booking.label }}
               />
             )}
