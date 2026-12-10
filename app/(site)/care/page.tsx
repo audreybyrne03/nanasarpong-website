@@ -27,7 +27,7 @@ export default async function CarePage() {
               <li key={p._id} className="border-t border-ink pt-6">
                 <Link href={`/care/${clean(p.slug)}`} className="group block">
                   {p.image && (
-                    <SanityImage image={p.image} width={560} aspect={4 / 3} sizes="(min-width: 768px) 520px, 100vw" className="mb-6 h-auto w-full transition-opacity group-hover:opacity-90" />
+                    <SanityImage image={p.image} width={400} aspect={4 / 3} sizes="300px" className="mb-6 h-auto w-full max-w-[18rem] transition-opacity group-hover:opacity-90" />
                   )}
                   <h2 className="text-[2rem] leading-tight group-hover:text-copper-dark">{p.title}</h2>
                   {p.summary && <p className="mt-3 text-slate">{p.summary}</p>}

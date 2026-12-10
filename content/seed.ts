@@ -202,6 +202,11 @@ export const seedProfile: Profile = {
     { institution: "Columbia", line1: "Residency, Executive Chief Resident", line2: "Former Assistant Professor, 2022–2026" },
     { institution: "Tufts", line1: "MD/MBA, Alpha Omega Alpha", line2: "Brandeis University, BS, magna cum laude" },
   ],
+  recognitionLogos: [
+    { name: "Castle Connolly Top Doctors", caption: "Top Doctors · 2026", logo: { localSrc: "/logos/castle-connolly.png", alt: "Castle Connolly Top Doctors", dimensions: { width: 208, height: 209, aspectRatio: 208/209 } } },
+    { name: "New York Magazine Best Doctors", caption: "Best Doctors · 2026", logo: { localSrc: "/logos/nymag-top-doctors.png", alt: "New York Magazine Best Doctors", dimensions: { width: 371, height: 136, aspectRatio: 371/136 } } },
+    { name: "New York Super Doctors", caption: "Rising Stars · 2023–present", logo: { localSrc: "/logos/super-doctors.png", alt: "New York Super Doctors", dimensions: { width: 388, height: 85, aspectRatio: 388/85 } } },
+  ],
   affiliations: [
     { name: "Hospital for Special Surgery", logo: { localSrc: "/logos/hss.png", alt: "Hospital for Special Surgery", dimensions: { width: 447, height: 447, aspectRatio: 447/447 } } },
     { name: "Weill Cornell Medicine", logo: { localSrc: "/logos/weill-cornell.png", alt: "Weill Cornell Medicine", dimensions: { width: 358, height: 82, aspectRatio: 358/82 } } },

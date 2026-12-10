@@ -129,7 +129,7 @@ export default async function HomePage() {
       </section>
 
       {/* Training & appointments + affiliations (edebbi-style) --------- */}
-      {((profile.credentialStrip?.length ?? 0) > 0 || (profile.affiliations?.length ?? 0) > 0) && (
+      {((profile.credentialStrip?.length ?? 0) > 0 || (profile.affiliations?.length ?? 0) > 0 || (profile.recognitionLogos?.length ?? 0) > 0) && (
         <section aria-label="Training and appointments" className="border-b border-rule">
           <div className="mx-auto max-w-6xl px-6 md:px-10">
             {(profile.credentialStrip?.length ?? 0) > 0 && (
@@ -158,6 +158,26 @@ export default async function HomePage() {
                       a.name
                     );
                     return <li key={a.name}>{a.url ? <SmartLink href={a.url}>{mark}</SmartLink> : mark}</li>;
+                  })}
+                </ul>
+              </div>
+            )}
+            {(profile.recognitionLogos?.length ?? 0) > 0 && (
+              <div className="border-t border-rule py-10">
+                <p className="eyebrow text-slate">Recognized by</p>
+                <ul className="mt-7 grid gap-6 sm:grid-cols-3">
+                  {profile.recognitionLogos!.map((r) => {
+                    const card = (
+                      <div className="flex h-full flex-col items-center justify-center gap-4 bg-white px-6 py-7 text-center shadow-[0_1px_2px_rgba(14,26,43,0.06),0_8px_24px_-12px_rgba(14,26,43,0.25)] transition-[transform,box-shadow] duration-300 ease-[var(--ease-editorial)] hover:-translate-y-1.5 hover:shadow-[0_2px_4px_rgba(14,26,43,0.08),0_22px_40px_-16px_rgba(14,26,43,0.4)]">
+                        {r.logo && (r.logo.localSrc || r.logo.asset) ? (
+                          <SanityImage image={r.logo} width={260} sizes="260px" alt={r.name} className="h-20 w-auto max-w-[220px] object-contain" />
+                        ) : (
+                          <span className="font-serif text-2xl">{r.name}</span>
+                        )}
+                        {r.caption && <span className="text-[0.6875rem] font-medium uppercase tracking-[0.16em] text-slate">{r.caption}</span>}
+                      </div>
+                    );
+                    return <li key={r.name}>{r.url ? <SmartLink href={r.url} className="block h-full">{card}</SmartLink> : card}</li>;
                   })}
                 </ul>
               </div>
@@ -196,7 +216,7 @@ export default async function HomePage() {
               <li key={p._id} className="bg-paper">
                 <Link href={`/care/${clean(p.slug)}`} className="group flex h-full flex-col p-7 transition-colors hover:bg-white">
                   {p.image && (
-                    <SanityImage image={p.image} width={480} aspect={4 / 3} sizes="(min-width: 1024px) 340px, (min-width: 640px) 45vw, 90vw" className="mb-6 h-auto w-full" />
+                    <SanityImage image={p.image} width={360} aspect={4 / 3} sizes="240px" className="mb-6 h-auto w-full max-w-[15rem]" />
                   )}
                   <span className="flex items-baseline justify-between text-sm text-slate">
                     <span className="tabular-nums text-copper-dark">{pad(i + 1)}</span>

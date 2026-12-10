@@ -166,6 +166,8 @@ export interface Profile {
   credentialStrip?: CredentialItem[] | null;
   /** Plain names, or { name, logo, url } to show a logo. */
   affiliations?: (string | Affiliation)[] | null;
+  /** “Recognized by” badges (Castle Connolly, New York Magazine, Super Doctors…). */
+  recognitionLogos?: (Affiliation & { caption?: string | null })[] | null;
   credentials?: string | null;
   role?: string | null;
   affiliation?: string | null;

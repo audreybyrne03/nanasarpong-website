@@ -53,7 +53,7 @@ export default async function ProcedurePage(props: PageProps<"/care/[slug]">) {
       </header>
       <div className="mx-auto grid max-w-6xl gap-12 px-6 py-16 md:grid-cols-12 md:px-10 md:py-20">
         <div className="md:col-span-8">
-          {procedure.image && <SanityImage image={procedure.image} width={760} sizes="(min-width: 768px) 700px, 100vw" className="mb-10 h-auto w-full" />}
+          {procedure.image && <SanityImage image={procedure.image} width={480} sizes="360px" className="mb-10 h-auto w-full max-w-[22rem]" />}
           <RichText value={procedure.body} className="prose-editorial" />
         </div>
         <aside className="space-y-10 md:col-span-4">

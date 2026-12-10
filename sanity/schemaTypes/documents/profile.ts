@@ -93,6 +93,26 @@ export const profile = defineType({
         }),
       ],
     }),
+    defineField({
+      name: "recognitionLogos",
+      title: "“Recognized by” badges",
+      type: "array",
+      group: "recognition",
+      description: "Award badges shown under the affiliations on the homepage. Use the official badge files.",
+      of: [
+        defineArrayMember({
+          type: "object",
+          name: "recognitionLogo",
+          fields: [
+            defineField({ name: "name", title: "Award", type: "string", validation: (r) => r.required() }),
+            defineField({ name: "caption", title: "Caption", type: "string", description: "e.g. Top Doctors · 2026" }),
+            defineField({ name: "logo", title: "Badge / logo", type: "figure" }),
+            defineField({ name: "url", title: "Link (optional)", type: "url" }),
+          ],
+          preview: { select: { title: "name", subtitle: "caption", media: "logo" } },
+        }),
+      ],
+    }),
     timeline("training", "Education & training", "Shown on the About page in this order — put the most recent first."),
     timeline("appointments", "Academic & hospital appointments"),
     timeline("leadership", "Leadership & service"),
