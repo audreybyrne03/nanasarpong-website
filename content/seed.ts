@@ -37,7 +37,7 @@ export const seedSettings: SiteSettings = {
   },
   hero: {
     eyebrow: "Hip & Knee Replacement · Hospital for Special Surgery (HSS)",
-    headline: "Joint replacement, engineered around you.",
+    headline: "Joint replacement, personalized around you.",
     emphasis: "around you.",
     intro:
       "Dr. Nana O. Sarpong is a board-certified, fellowship-trained orthopaedic surgeon specializing in hip and knee replacement at the Hospital for Special Surgery (HSS) in New York City. He combines robotic and technology-assisted surgery with a surgeon-scientist’s attention to outcomes, helping patients return to the lives they want to live.",
@@ -203,9 +203,9 @@ export const seedProfile: Profile = {
     { institution: "Tufts", line1: "MD/MBA, Alpha Omega Alpha", line2: "Brandeis University, BS, magna cum laude" },
   ],
   recognitionLogos: [
-    { name: "Castle Connolly Top Doctors", caption: "Top Doctors · 2026", logo: { localSrc: "/logos/castle-connolly-top-doctors.png", alt: "Castle Connolly Top Doctors", dimensions: { width: 422, height: 111, aspectRatio: 422/111 } } },
-    { name: "New York Magazine Best Doctors", caption: "Best Doctors · 2026", logo: { localSrc: "/logos/nymag-logo.png", alt: "New York Magazine Best Doctors", dimensions: { width: 224, height: 64, aspectRatio: 224/64 } } },
-    { name: "New York Super Doctors", caption: "Rising Stars · 2023–present", logo: { localSrc: "/logos/super-doctors.png", alt: "New York Super Doctors", dimensions: { width: 388, height: 85, aspectRatio: 388/85 } } },
+    { name: "Castle Connolly Top Doctors", caption: "Top Doctors", logo: { localSrc: "/logos/castle-connolly-top-doctors.png", alt: "Castle Connolly Top Doctors", dimensions: { width: 422, height: 111, aspectRatio: 422/111 } } },
+    { name: "New York Magazine Best Doctors", caption: "Best Doctors", logo: { localSrc: "/logos/nymag-logo.png", alt: "New York Magazine Best Doctors", dimensions: { width: 224, height: 64, aspectRatio: 224/64 } } },
+    { name: "New York Super Doctors", caption: "Rising Stars", logo: { localSrc: "/logos/super-doctors-hd.png", alt: "New York Super Doctors", dimensions: { width: 1065, height: 233, aspectRatio: 1065/233 } } },
   ],
   affiliations: [
     { name: "Hospital for Special Surgery", logo: { localSrc: "/logos/hss.png", alt: "Hospital for Special Surgery", dimensions: { width: 447, height: 447, aspectRatio: 447/447 } } },
@@ -277,11 +277,11 @@ export const seedProfile: Profile = {
 };
 
 const ILLUSTRATION: Record<string, [string, string]> = {
-  "hip-replacement": ["/illustrations/total-hip.svg", "Illustration of a total hip replacement"],
-  "knee-replacement": ["/illustrations/total-knee.svg", "Illustration of a total knee replacement"],
-  "partial-knee-replacement": ["/illustrations/partial-knee.svg", "Illustration of a partial knee replacement"],
-  "revision-surgery": ["/illustrations/revision-knee.svg", "Illustration of a revision knee replacement with stemmed implants"],
-  "conversion-hip-replacement": ["/illustrations/conversion-hip.svg", "Illustration of a conversion hip replacement after prior fracture surgery"],
+  "hip-replacement": ["/procedures/total-hip.png", "3D render of a total hip replacement: femoral stem, polished femoral head, polyethylene liner and porous-coated acetabular cup"],
+  "knee-replacement": ["/procedures/total-knee.png", "3D render of a total knee replacement: femoral component, polyethylene insert and tibial tray"],
+  "partial-knee-replacement": ["/procedures/partial-knee.png", "3D render of a partial (unicompartmental) knee replacement resurfacing one side of the knee"],
+  "revision-surgery": ["/procedures/revision-knee.png", "3D render of a revision knee replacement with stemmed femoral and tibial components"],
+  "conversion-hip-replacement": ["/procedures/conversion-hip.png", "3D render of a conversion hip replacement with a long femoral stem and cerclage cables"],
 };
 
 const P = (title: string, slug: string, category: string, summary: string, body: string, highlights: string[], featured = true): Procedure => ({
@@ -294,7 +294,7 @@ const P = (title: string, slug: string, category: string, summary: string, body:
   highlights,
   featured,
   image: ILLUSTRATION[slug]
-    ? { localSrc: ILLUSTRATION[slug][0], alt: ILLUSTRATION[slug][1], dimensions: { width: 480, height: 360, aspectRatio: 4 / 3 } }
+    ? { localSrc: ILLUSTRATION[slug][0], alt: ILLUSTRATION[slug][1], dimensions: { width: 1200, height: 900, aspectRatio: 4 / 3 } }
     : null,
 });
 

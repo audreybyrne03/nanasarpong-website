@@ -3,6 +3,8 @@ import { EmptyNote, Section } from "@/components/PageHeader";
 import { RichText } from "@/components/RichText";
 import { SanityImage } from "@/components/SanityImage";
 import { SmartLink } from "@/components/SmartLink";
+import { PATIENT_PHOTOS_CONSENT_CONFIRMED, patientPhotos, patientReels } from "@/content/gallery";
+import Image from "next/image";
 import { sectionMetadata } from "@/lib/pageMeta";
 import { clean, formatDate, MEDIA_TYPE_LABELS } from "@/lib/site";
 import { getMedia, getSettings, getTestimonials } from "@/sanity/lib/data";
@@ -18,6 +20,9 @@ export default async function MediaPage() {
   const reviews = settings.reviews ?? {};
   const page = settings.mediaPage;
   const email = settings.contact?.mediaEmail;
+
+  let n = 0;
+  const pad = () => String(++n).padStart(2, "0");
 
   return (
     <>
@@ -68,7 +73,7 @@ export default async function MediaPage() {
         </div>
       </header>
       {(reviews.rating || (reviews.featured?.length ?? 0) > 0 || testimonials.length > 0) && (
-        <Section number="01" label="Patient reviews & testimonials" title="What patients actually say." tone="deep" id="reviews">
+        <Section number={pad()} label="Patient reviews & testimonials" title="What patients actually say." tone="deep" id="reviews">
           <ReviewCards reviews={reviews} limit={12} />
           {testimonials.length > 0 && (
             <ul className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
@@ -84,7 +89,46 @@ export default async function MediaPage() {
           )}
         </Section>
       )}
-      <Section number={reviews.rating || (reviews.featured?.length ?? 0) > 0 || testimonials.length > 0 ? "02" : "01"} label="Videos, features & recognition" id="media">
+      <Section number={pad()} label="Patient stories" title="In their own words." id="stories">
+        <div className="grid gap-12 lg:grid-cols-12">
+          <div className="lg:col-span-4">
+            <p className="text-lg leading-relaxed">
+              Dr. Sarpong&rsquo;s patient{" "}
+              <SmartLink href={patientReels.profileUrl} className="link-quiet font-medium text-copper-dark">@{patientReels.handle}</SmartLink>{" "}
+              shares his story as a patient of Dr. Sarpong on Instagram.
+            </p>
+            <p className="mt-6">
+              <SmartLink href={patientReels.profileUrl} className="btn btn-ghost">Follow his story on Instagram <span aria-hidden>→</span></SmartLink>
+            </p>
+          </div>
+          <ul className="grid gap-6 sm:grid-cols-2 lg:col-span-8">
+            {patientReels.reels.map((r, i) => (
+              <li key={r.id} className="border border-rule bg-paper">
+                <iframe
+                  src={`https://www.instagram.com/reel/${r.id}/embed/`}
+                  title={`Instagram reel ${i + 1} from @${patientReels.handle}`}
+                  loading="lazy"
+                  allow="encrypted-media; picture-in-picture"
+                  className="block h-[38rem] w-full bg-white"
+                />
+                <p className="border-t border-rule px-4 py-3 text-sm">
+                  <SmartLink href={r.url} className="link-quiet text-copper-dark">Watch on Instagram <span aria-hidden>→</span></SmartLink>
+                </p>
+              </li>
+            ))}
+          </ul>
+        </div>
+        {PATIENT_PHOTOS_CONSENT_CONFIRMED && patientPhotos.length > 0 && (
+          <ul className="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {patientPhotos.map((p) => (
+              <li key={p.src} className="relative aspect-[3/4] overflow-hidden bg-paper-deep">
+                <Image src={p.src} alt={p.alt} fill sizes="(min-width: 1024px) 360px, (min-width: 640px) 50vw, 100vw" className="object-cover" />
+              </li>
+            ))}
+          </ul>
+        )}
+      </Section>
+      <Section number={pad()} label="Videos, features & recognition" id="media">
         <div>
           <div>
             {items.length ? (
@@ -111,7 +155,7 @@ export default async function MediaPage() {
 
         </div>
       </Section>
-      <Section number={reviews.rating || (reviews.featured?.length ?? 0) > 0 || testimonials.length > 0 ? "03" : "02"} label="Press inquiries" tone="deep" id="press">
+      <Section number={pad()} label="Press inquiries" tone="deep" id="press">
         <p className="max-w-[60ch] text-lg">
           Dr. Sarpong comments on joint replacement, surgical technology and artificial intelligence, health equity, and the business of medicine.
         </p>

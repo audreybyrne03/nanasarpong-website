@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
@@ -44,15 +45,28 @@ export function SiteHeader({ name, credentials, tagline, phone, booking }: Props
 
   return (
     <header className="relative z-30 bg-ink text-paper">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-6 px-6 py-5 md:px-10">
-        <Link href="/" className="group leading-none" aria-current={pathname === "/" ? "page" : undefined}>
-          <span className="block font-serif text-[1.6rem] tracking-[-0.01em] transition-colors group-hover:text-copper-light">{name}</span>
-          {credentials && <span className="ml-2 text-xs font-medium tracking-[0.12em] text-copper-light">{credentials}</span>}
-          {tagline && <span className="mt-1.5 block text-[0.6875rem] font-medium uppercase tracking-[0.22em] text-paper-text/60">{tagline}</span>}
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-6 px-6 py-5 md:px-10">
+        <Link href="/" className="group flex shrink-0 items-center gap-4 leading-none" aria-current={pathname === "/" ? "page" : undefined}>
+          <Image
+            src="/brand/nos-mark-reversed.png"
+            alt=""
+            width={336}
+            height={134}
+            preload
+            unoptimized
+            className="h-10 w-auto sm:h-12"
+          />
+          <span aria-hidden className="hidden h-11 w-px bg-paper-text/25 sm:block" />
+          <span className="hidden sm:block">
+            <span className="block font-serif text-[1.4rem] tracking-[-0.01em] transition-colors group-hover:text-copper-light">{name}</span>
+            {credentials && <span className="ml-2 text-xs font-medium tracking-[0.12em] text-copper-light">{credentials}</span>}
+            {tagline && <span className="mt-1.5 block text-[0.6875rem] font-medium uppercase tracking-[0.22em] text-paper-text/60">{tagline}</span>}
+          </span>
+          <span className="sr-only sm:hidden">{name}</span>
         </Link>
 
         <nav aria-label="Main" className="hidden xl:block">
-          <ul className="flex items-center gap-6 text-[0.9375rem]">
+          <ul className="flex items-center gap-5 whitespace-nowrap text-[0.9375rem]">
             {NAV_ITEMS.map((item) => (
               <li key={item.href}>
                 <Link

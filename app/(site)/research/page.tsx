@@ -1,4 +1,6 @@
 import { PageHeader, Section } from "@/components/PageHeader";
+import { PhotoSlideshow } from "@/components/PhotoSlideshow";
+import { researchPhotos } from "@/content/gallery";
 import { PublicationCitation } from "@/components/PublicationCitation";
 import { PublicationsBrowser } from "@/components/PublicationsBrowser";
 import { SmartLink } from "@/components/SmartLink";
@@ -18,8 +20,13 @@ export default async function ResearchPage() {
 
   return (
     <>
-      <PageHeader eyebrow="Research" title={page?.title || "Research & Publications"} intro={page?.intro}>
-        <dl className="mt-12 flex flex-wrap gap-x-14 gap-y-6">
+      <PageHeader
+        eyebrow="Research"
+        title={page?.title || "Research & Publications"}
+        intro={page?.intro}
+        aside={<PhotoSlideshow photos={researchPhotos} label="Dr. Sarpong presenting research" preloadFirst />}
+      >
+        <dl className="mt-12 flex flex-wrap gap-x-10 gap-y-6">
           <div className="flex flex-col border-l border-copper/60 pl-5">
             <dt className="text-sm text-paper-text/70">Peer-reviewed publications</dt>
             <dd className="order-first font-serif text-5xl tabular-nums">{count}</dd>

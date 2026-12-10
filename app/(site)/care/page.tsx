@@ -1,7 +1,9 @@
+import Image from "next/image";
 import Link from "next/link";
 
 import { PageHeader, Section } from "@/components/PageHeader";
 import { SanityImage } from "@/components/SanityImage";
+import { carePhoto } from "@/content/gallery";
 import { sectionMetadata } from "@/lib/pageMeta";
 import { clean, PROCEDURE_CATEGORY_LABELS } from "@/lib/site";
 import { getProcedures, getSettings } from "@/sanity/lib/data";
@@ -19,7 +21,19 @@ export default async function CarePage() {
 
   return (
     <>
-      <PageHeader eyebrow="Hip & Knee Arthritis" title={page?.title || "Hip & Knee Care"} intro={page?.intro} />
+      <PageHeader
+        eyebrow="Hip & Knee Arthritis"
+        title={page?.title || "Hip & Knee Care"}
+        intro={page?.intro}
+        aside={
+          <figure className="mx-auto max-w-[26rem] lg:ml-auto lg:mr-0">
+            <div className="relative aspect-square overflow-hidden ring-1 ring-inset ring-white/10">
+              <Image src={carePhoto.src} alt={carePhoto.alt} fill preload sizes="(min-width: 1024px) 416px, 90vw" className="object-cover" />
+            </div>
+            {carePhoto.caption && <figcaption className="mt-3 text-sm text-paper-text/70">{carePhoto.caption}</figcaption>}
+          </figure>
+        }
+      />
       {groups.map((g, gi) => (
         <Section key={g.key} number={String(gi + 1).padStart(2, "0")} label={g.label} tone={gi % 2 ? "deep" : "paper"} id={g.key}>
           <ul className="grid gap-x-10 gap-y-12 md:grid-cols-2">

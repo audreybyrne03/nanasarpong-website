@@ -1,4 +1,6 @@
 import { EmptyNote, PageHeader, Section } from "@/components/PageHeader";
+import { PhotoSlideshow } from "@/components/PhotoSlideshow";
+import { speakingPhotos } from "@/content/gallery";
 import { SmartLink } from "@/components/SmartLink";
 import { sectionMetadata } from "@/lib/pageMeta";
 import { clean, formatDate, isUpcoming, SPEAKING_KIND_LABELS } from "@/lib/site";
@@ -39,7 +41,12 @@ export default async function SpeakingPage() {
 
   return (
     <>
-      <PageHeader eyebrow="Speaking" title={page?.title || "Speaking & Education"} intro={page?.intro}>
+      <PageHeader
+        eyebrow="Speaking"
+        title={page?.title || "Speaking & Education"}
+        intro={page?.intro}
+        aside={<PhotoSlideshow photos={speakingPhotos} label="Dr. Sarpong teaching and giving talks" preloadFirst />}
+      >
         <p className="mt-10">
           {email ? (
             <SmartLink href={`mailto:${email}?subject=Speaking%20request`} className="btn btn-copper">Invite Dr. Sarpong to speak</SmartLink>

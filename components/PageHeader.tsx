@@ -8,20 +8,35 @@ export function PageHeader({
   title,
   intro,
   children,
+  aside,
 }: {
   eyebrow?: string;
   title: string;
   intro?: RichValue | null;
   children?: React.ReactNode;
+  /** Optional right-hand column (e.g. a photo slideshow). */
+  aside?: React.ReactNode;
 }) {
+  const main = (
+    <div>
+      {eyebrow && <p className="eyebrow text-copper-light">{eyebrow}</p>}
+      <div className="hero-rule mt-5 h-px w-24 bg-copper" aria-hidden />
+      <h1 className="mt-8 max-w-[18ch] text-5xl leading-[1.02] md:text-7xl">{title}</h1>
+      {intro && <RichText value={intro} className="prose-on-ink mt-6 max-w-[60ch] text-lg leading-relaxed text-paper-text/85" />}
+      {children}
+    </div>
+  );
   return (
     <header className="bg-ink text-paper">
       <div className="mx-auto max-w-6xl px-6 pb-16 pt-10 md:px-10 md:pb-24 md:pt-16">
-        {eyebrow && <p className="eyebrow text-copper-light">{eyebrow}</p>}
-        <div className="hero-rule mt-5 h-px w-24 bg-copper" aria-hidden />
-        <h1 className="mt-8 max-w-[18ch] text-5xl leading-[1.02] md:text-7xl">{title}</h1>
-        {intro && <RichText value={intro} className="prose-on-ink mt-6 max-w-[60ch] text-lg leading-relaxed text-paper-text/85" />}
-        {children}
+        {aside ? (
+          <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-14">
+            {main}
+            <div>{aside}</div>
+          </div>
+        ) : (
+          main
+        )}
       </div>
     </header>
   );
