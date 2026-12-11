@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 
 import { RichText } from "@/components/RichText";
 import { SmartLink } from "@/components/SmartLink";
-import { XraySlider } from "@/components/XraySlider";
+import { XrayCase } from "@/components/XrayCase";
 import { careExtras, studyUrl } from "@/content/care-extras";
 import { afterSurgery, beforeSurgery, callIf, procedureGuides } from "@/content/procedure-guides";
 import { bookingLink } from "@/lib/booking";
@@ -79,7 +79,7 @@ export default async function ProcedurePage(props: PageProps<"/care/[slug]">) {
 
   const nav = [
     ["overview", "Overview"],
-    ...(g ? [["evaluation", "Diagnosis & options"], ["approach", "Dr. Sarpong's approach"], ["imaging", "X-rays"], ["expect", "What to expect"]] : []),
+    ...(g ? [["evaluation", "Diagnosis & options"], ["approach", "Dr. Sarpong's approach"], ...(g.xrays.length ? [["imaging", "X-rays"]] : []), ["expect", "What to expect"]] : []),
     ...(studies.length ? [["research", "Research"]] : []),
     ...(g ? [["questions", "Questions to ask"]] : []),
   ] as [string, string][];
@@ -172,12 +172,11 @@ export default async function ProcedurePage(props: PageProps<"/care/[slug]">) {
             </div>
           </Block>
 
+          {(g.xrays.length > 0 || g.sequences) && (
           <Block id="imaging" n={num()} label="X-rays" title="Before and after, on X-ray">
-            <p className="max-w-[60ch] text-slate">Drag the handle to compare.</p>
-            <div className={`mt-8 grid gap-10 ${g.xrays.length > 1 ? "md:grid-cols-2" : "md:grid-cols-[minmax(0,28rem)_1fr] md:items-end"}`}>
-              {g.xrays.map((x) => (
-                <XraySlider key={x.before + x.after} {...x} note="Illustrative images, not patient X-rays." />
-              ))}
+            <p className="max-w-[64ch] text-slate">Each 3D illustration sits beside real X-rays. Images are shown without identifying information, and before and after images are not always from the same patient. Tap an X-ray to enlarge it.</p>
+            <div className="mt-10 space-y-16">
+              {g.xrays.map((x) => <XrayCase key={x.title} c={x} />)}
             </div>
             {g.sequences?.map((seq) => (
               <div key={seq.title} className="mt-16">
@@ -197,6 +196,7 @@ export default async function ProcedurePage(props: PageProps<"/care/[slug]">) {
               </div>
             ))}
           </Block>
+          )}
 
           <Block id="expect" n={num()} label="What to expect" title="Before and after surgery" tone="deep">
             <p className="max-w-[64ch] text-slate">Every patient&rsquo;s recovery is different, especially after revision and knee surgery. Your care team will give you a plan and instructions for your situation; this is a general guide.</p>

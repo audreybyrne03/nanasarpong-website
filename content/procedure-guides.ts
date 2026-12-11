@@ -1,10 +1,11 @@
 /**
  * Patient-education content for each procedure page (/care/[slug]).
  * General information only — not a recovery timeline, which varies widely
- * from patient to patient. X-rays here are illustrative placeholders until
- * de-identified patient radiographs are supplied.
+ * from patient to patient. X-rays are de-identified (cropped, no names, dates
+ * or facility markers) and shown beside the 3D illustrations.
  */
-export interface XrayPair { before: string; after: string; beforeLabel: string; afterLabel: string; caption: string }
+export interface XrayView { src: string; label: string; w: number; h: number }
+export interface XrayCase { title: string; render?: string; before?: XrayView[]; after?: XrayView[]; caption: string }
 export interface SeqStep { src: string; title: string; text: string }
 export interface ProcedureGuide {
   model: { src: string; alt: string };
@@ -13,14 +14,14 @@ export interface ProcedureGuide {
   nonSurgical: string[];
   whenSurgery: string[];
   approach: string[];
-  xrays: XrayPair[];
+  xrays: XrayCase[];
   sequences?: { title: string; steps: SeqStep[] }[];
   dayOf: string[];
   questions: string[];
   readMore: { title: string; url: string }[];
 }
 
-const XR = (n: string) => `/xray/${n}.jpg`;
+const X = (n: string, label: string, w: number, h: number): XrayView => ({ src: `/xray/cases/${n}.jpg`, label, w, h });
 const M = (n: string) => `/procedures/3d/${n}.jpg`;
 
 /* shared before/after guidance */
@@ -90,7 +91,8 @@ export const procedureGuides: Record<string, ProcedureGuide> = {
       "Walking the day of surgery for many patients, and same-day discharge when it is safe.",
     ],
     xrays: [
-      { before: XR("hip-oa"), after: XR("hip-tha"), beforeLabel: "Severe arthritis", afterLabel: "Total hip", caption: "Before: the joint space has narrowed, with bone spurs and a flattened femoral head. After: a stem, ceramic head and cup restore a smooth joint." },
+      { title: "Severe arthritis to total hip", render: M("hip-tha"), before: [X("hip-oa", "Severe arthritis", 600, 670)], after: [X("hip-tha", "Total hip replacement", 1192, 1400)], caption: "Before: the joint space is gone and the femoral head is misshapen. After: a cementless stem, head and cup restore a smooth joint." },
+      { title: "Avascular necrosis to a complex total hip", before: [X("hip-avn", "Avascular necrosis", 486, 950)], after: [X("hip-avn-tha", "Complex total hip", 517, 1032)], caption: "Avascular necrosis is loss of blood supply to the femoral head, which can lead to collapse. This complex replacement uses a cementless stem, a cup secured with a screw, and cables around the femur." },
     ],
     dayOf: [
       "Anesthesia is discussed with you in advance; many hip replacements are done with a spinal anesthetic and sedation.",
@@ -134,7 +136,8 @@ export const procedureGuides: Record<string, ProcedureGuide> = {
       "Choosing the technique with each patient after a careful discussion of the options.",
     ],
     xrays: [
-      { before: XR("knee-oa"), after: XR("knee-tka"), beforeLabel: "Severe arthritis", afterLabel: "Total knee", caption: "Before: the inner (medial) joint space has collapsed, with bone spurs and a bow-legged alignment. After: the joint surfaces are resurfaced and alignment is restored." },
+      { title: "Severe arthritis to total knee", render: M("knee-tka"), before: [X("knee-oa", "Severe arthritis", 478, 1298)], after: [X("knee-tka", "Total knee, front", 668, 1400), X("knee-tka-lat", "Side view", 1600, 772)], caption: "Before: the joint space has narrowed, with bone spurs at the edges of the joint. After: the worn surfaces are resurfaced with a cementless total knee." },
+      { title: "Complex knee replacement", after: [X("knee-complex", "Front view", 728, 1340), X("knee-complex-lat", "Side view", 1600, 635)], caption: "A complex knee replacement with a long tibial stem, reinforced with a plate and screws." },
     ],
     dayOf: [
       "Anesthesia is discussed with you in advance; many knee replacements are done with a spinal anesthetic and a nerve block for pain control.",
@@ -171,9 +174,7 @@ export const procedureGuides: Record<string, ProcedureGuide> = {
       "Careful patient selection using examination and imaging to decide between partial and total knee replacement.",
       "Preserving healthy bone, cartilage and ligaments when a partial replacement is appropriate.",
     ],
-    xrays: [
-      { before: XR("knee-oa"), after: XR("knee-uka"), beforeLabel: "Medial arthritis", afterLabel: "Partial knee", caption: "Before: arthritis is limited to the inner side of the knee. After: only that side is resurfaced; the rest of the knee is preserved." },
-    ],
+    xrays: [],
     dayOf: [
       "Anesthesia is discussed with you in advance.",
       "Partial knee replacement is done through a smaller incision, and many patients go home the same day.",
@@ -188,7 +189,7 @@ export const procedureGuides: Record<string, ProcedureGuide> = {
   "revision-surgery": {
     model: { src: M("knee-revision"), alt: "3D model of a revision knee replacement with stemmed femoral and tibial components" },
     whatItIs: [
-      "Most hip and knee replacements work well for many years. Some develop problems: loosening, wear, instability, infection, or a fracture around the implant.",
+      "Most hip and knee replacements work well for many years. Some develop problems, such as loosening of the implant from the bone or infection.",
       "Revision surgery removes some or all of the original implant and replaces it, often with specialized components that have stems, cones or augments to make up for lost bone.",
     ],
     diagnosis: [
@@ -198,13 +199,12 @@ export const procedureGuides: Record<string, ProcedureGuide> = {
       "Blood tests and, when needed, a joint aspiration to rule out infection.",
     ],
     nonSurgical: [
-      "For some problems, such as mild wear or certain types of instability, bracing, physical therapy or monitoring may be appropriate.",
+      "When symptoms are mild and the implant is not loose or infected, monitoring with regular X-rays may be appropriate.",
       "Infection is treated in coordination with infectious disease specialists.",
     ],
     whenSurgery: [
-      "The implant is loose, worn, unstable or infected.",
-      "There is a fracture around the implant.",
-      "Pain or instability significantly limits your life and has a clear, correctable cause.",
+      "Loosening: the implant has come loose from the bone, causing pain and sometimes bone loss.",
+      "Infection: bacteria around the implant, which usually requires surgery together with antibiotics.",
     ],
     approach: [
       "Thorough evaluation and planning before surgery, including the cause of failure.",
@@ -212,8 +212,8 @@ export const procedureGuides: Record<string, ProcedureGuide> = {
       "Teaching revision techniques at national courses, and published research on outcomes after revision hip replacement, including through the anterior approach.",
     ],
     xrays: [
-      { before: XR("hip-loose"), after: XR("hip-revision"), beforeLabel: "Loosened hip", afterLabel: "Revision", caption: "Before: the cup has migrated and lucent lines around the stem show loosening. After: a long fluted stem and a revision cup with screws." },
-      { before: XR("knee-loose"), after: XR("knee-revision"), beforeLabel: "Loosened knee", afterLabel: "Revision", caption: "Before: the tibial component has sunk and tilted with bone loss beneath it. After: stemmed revision components with an augment rebuild support." },
+      { title: "Loosened knee replacement to revision", render: M("knee-revision"), before: [X("knee-loose", "Loosened implant", 674, 1346)], after: [X("knee-revision", "Revision", 641, 1400)], caption: "Before: the knee replacement has loosened from the bone. After: revision components with long stems that anchor in healthier bone." },
+      { title: "Revision hip replacement", render: M("hip-revision"), after: [X("hip-revision", "Revision", 732, 1400)], caption: "A revision hip replacement, with the new cup secured with a screw." },
     ],
     sequences: [
       {
@@ -268,8 +268,8 @@ export const procedureGuides: Record<string, ProcedureGuide> = {
       "Several published studies of conversion total hip replacement, including through the direct anterior approach.",
     ],
     xrays: [
-      { before: XR("neck-fracture"), after: XR("hip-tha"), beforeLabel: "Neck fracture", afterLabel: "Total hip", caption: "Before: a displaced fracture of the femoral neck. After: a total hip replacement." },
-      { before: XR("nail-failed"), after: XR("conv-tha"), beforeLabel: "Failed nail", afterLabel: "Conversion", caption: "Before: the head has collapsed and the screw has cut out of the femoral head. After: the nail is removed and replaced with a long-stem total hip." },
+      { title: "Failed fracture fixation to total hip", render: M("conv-tha"), before: [X("screws-failed", "Screws from a fracture repair", 986, 1286)], after: [X("conv-tha", "Conversion total hip", 982, 1312)], caption: "Before: screws from an earlier hip fracture repair. After: the hardware is removed and the hip is replaced." },
+      { title: "Hip fracture", before: [X("hip-fracture", "Hip fracture, side view", 1600, 947)], caption: "A hip fracture seen from the side. Depending on the fracture and the patient, it may be treated with fixation or hip replacement." },
     ],
     sequences: [
       {
