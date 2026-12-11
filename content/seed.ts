@@ -277,11 +277,11 @@ export const seedProfile: Profile = {
 };
 
 const ILLUSTRATION: Record<string, [string, string]> = {
-  "hip-replacement": ["/procedures/total-hip.png", "3D render of a total hip replacement: femoral stem, polished femoral head, polyethylene liner and porous-coated acetabular cup"],
-  "knee-replacement": ["/procedures/total-knee.png", "3D render of a total knee replacement: femoral component, polyethylene insert and tibial tray"],
-  "partial-knee-replacement": ["/procedures/partial-knee.png", "3D render of a partial (unicompartmental) knee replacement resurfacing one side of the knee"],
-  "revision-surgery": ["/procedures/revision-knee.png", "3D render of a revision knee replacement with stemmed femoral and tibial components"],
-  "conversion-hip-replacement": ["/procedures/conversion-hip.png", "3D render of a conversion hip replacement with a long femoral stem and cerclage cables"],
+  "hip-replacement": ["/procedures/3d/hip-tha.jpg", "3D illustration of a total hip replacement inside a patient: collared triple-taper stem, ceramic head, liner and porous-coated cup"],
+  "knee-replacement": ["/procedures/3d/knee-tka.jpg", "3D illustration of a total knee replacement inside a patient, with the collateral ligaments"],
+  "partial-knee-replacement": ["/procedures/3d/knee-uka.jpg", "3D illustration of a partial knee replacement with the ACL, PCL and collateral ligaments preserved"],
+  "revision-surgery": ["/procedures/3d/knee-revision.jpg", "3D render of a revision knee replacement with stemmed femoral and tibial components"],
+  "conversion-hip-replacement": ["/procedures/3d/conv-tha.jpg", "3D render of a conversion hip replacement with a long femoral stem and cerclage cables"],
 };
 
 const P = (title: string, slug: string, category: string, summary: string, body: string, highlights: string[], featured = true): Procedure => ({

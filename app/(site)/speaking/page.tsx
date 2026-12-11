@@ -71,7 +71,7 @@ export default async function SpeakingPage() {
         alt="Dr. Sarpong giving a talk on value-based care"
         eyebrow="Speaking & education"
         title="Teaching surgeons, residents and care teams."
-        position="40% 55%"
+        position="78% 55%"
       />
       {talks.length > 0 && (
         <Section number={pad()} label="Invited lectures & panels" tone="deep" id="lectures">

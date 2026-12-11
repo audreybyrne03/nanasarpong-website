@@ -4,6 +4,7 @@ import { ImplantExplorer } from "@/components/ImplantExplorer";
 import { PublicationCitation } from "@/components/PublicationCitation";
 import { AmbientSlides } from "@/components/Slides";
 import { StoryPanels } from "@/components/StoryPanels";
+import { procedureGuides } from "@/content/procedure-guides";
 import { patientPhotos, patientReels, PATIENT_PHOTOS_CONSENT_CONFIRMED } from "@/content/gallery";
 import { ReviewCards } from "@/components/Reviews";
 import { Section } from "@/components/PageHeader";
@@ -229,7 +230,8 @@ export default async function HomePage() {
             eyebrow: "At the podium",
             title: settings.pillars?.[1]?.title || "Evidence, measured",
             text: `${pubCount}+ peer-reviewed publications. ${settings.pillars?.[1]?.text ?? ""}`,
-            photos: [{ src: "/photos/podium-northeast-arthroplasty.jpg", alt: "Dr. Sarpong speaking at the Northeast Arthroplasty Conference", position: "50% 40%" }],
+            photos: [{ src: "/photos/podium-northeast-arthroplasty.jpg", alt: "Dr. Sarpong speaking at the Northeast Arthroplasty Conference", position: "30% 40%" }],
+            align: "right",
             link: { href: "/research", label: "Research & publications" },
           },
           {
@@ -237,7 +239,8 @@ export default async function HomePage() {
             eyebrow: "In the classroom",
             title: "Teaching the next generation of joint surgeons.",
             text: "Charles S. Neer Faculty Teacher of the Year, faculty at 25+ national courses and symposia, and a mentor to students, residents and fellows.",
-            photos: [{ src: "/photos/teaching-hip-models.jpg", alt: "Dr. Sarpong teaching a group of nurses with hip replacement models", position: "50% 35%" }],
+            photos: [{ src: "/photos/teaching-hip-models.jpg", alt: "Dr. Sarpong teaching a group of nurses with hip replacement models", position: "10% 35%" }],
+            align: "right",
             link: { href: "/speaking", label: "Speaking & education" },
           },
         ]}
@@ -248,7 +251,7 @@ export default async function HomePage() {
         <Section
           number={pad(++n)}
           label="Hip & knee care"
-          title="Explore the implants, in 3D."
+          title="See inside each procedure."
           tone="deep"
           id="care"
           action={<Link href="/care" className="link-quiet text-[0.9375rem]">All conditions & procedures →</Link>}
@@ -259,6 +262,7 @@ export default async function HomePage() {
               title: p.title,
               summary: p.summary,
               alt: p.image?.alt || `3D model of ${p.title}`,
+              src: procedureGuides[clean(p.slug) ?? ""]?.model.src ?? "/procedures/3d/hip-tha.jpg",
             }))}
           />
           <p className="mt-14 flex flex-wrap items-center gap-4 border-t border-rule pt-8">

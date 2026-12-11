@@ -126,8 +126,9 @@ export function SlideControls({
 }
 
 /**
- * Cinematic full-bleed page header: photos drift and cross-fade behind the
- * title, with progress bars and controls.
+ * Cinematic page header: the title sits on a solid panel and the photos fill
+ * the other side, so the subject of each photo is never covered by text.
+ * Each photo's `position` keeps Dr. Sarpong in frame.
  */
 export function ImmersiveHero({
   photos,
@@ -147,24 +148,26 @@ export function ImmersiveHero({
   const state = useSlides(photos.length);
   return (
     <section aria-roledescription="carousel" aria-label={label} className="relative isolate overflow-hidden bg-ink text-paper">
-      <div className="relative flex min-h-[600px] flex-col justify-end md:h-[min(88svh,900px)]">
-        <KenBurnsLayer photos={photos} index={state.index} preloadFirst />
-        <div aria-hidden className="absolute inset-0 bg-gradient-to-r from-ink via-ink/70 to-ink/10" />
-        <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-ink via-ink/20 to-transparent" />
-        <div className="relative mx-auto grid w-full max-w-6xl gap-10 px-6 pb-12 pt-32 md:px-10 md:pb-16 lg:grid-cols-12 lg:items-end">
-          <div className="lg:col-span-7">
+      <div className="grid lg:min-h-[min(86svh,880px)] lg:grid-cols-12">
+        <div className="relative order-1 h-[62svh] min-h-[340px] lg:order-2 lg:col-span-7 lg:h-auto">
+          <KenBurnsLayer photos={photos} index={state.index} sizes="(min-width: 1024px) 60vw, 100vw" preloadFirst />
+          <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-ink/75 via-transparent to-transparent" />
+          <div aria-hidden className="absolute inset-y-0 left-0 hidden w-1/5 bg-gradient-to-r from-ink to-transparent lg:block" />
+          <div className="hero-after absolute inset-x-0 bottom-0 px-6 pb-6 md:px-10 lg:pl-14">
+            <SlideControls photos={photos} state={state} />
+          </div>
+        </div>
+        <div className="order-2 flex items-end px-6 pb-12 pt-10 md:px-10 lg:order-1 lg:col-span-5 lg:pb-16 lg:pl-[max(2.5rem,calc((100vw-72rem)/2+2.5rem))] lg:pr-10 lg:pt-28">
+          <div>
             {eyebrow && <p className="eyebrow hero-after text-copper-light">{eyebrow}</p>}
             <div className="hero-rule mt-5 h-px w-24 bg-copper" aria-hidden />
-            <h1 className="mt-8 max-w-[16ch] text-5xl leading-[1.02] md:text-7xl lg:text-[5.25rem]">
+            <h1 className="mt-8 max-w-[14ch] text-5xl leading-[1.02] md:text-6xl xl:text-7xl">
               {title.split(" ").map((w, i) => (
                 <span key={i} className="hero-word pr-[0.22em]" style={{ ["--line" as string]: i }}>{w}</span>
               ))}
             </h1>
-            {intro && <div className="hero-after mt-6 max-w-[56ch] text-lg leading-relaxed text-paper-text/90">{intro}</div>}
+            {intro && <div className="hero-after mt-6 max-w-[48ch] text-lg leading-relaxed text-paper-text/90">{intro}</div>}
             {children && <div className="hero-after">{children}</div>}
-          </div>
-          <div className="hero-after lg:col-span-5">
-            <SlideControls photos={photos} state={state} />
           </div>
         </div>
       </div>

@@ -12,6 +12,8 @@ export interface StoryPanel {
   layout: "full" | "split";
   photos: { src: string; alt: string; position?: string }[];
   tone?: "ink" | "paper";
+  /** For full-photo panels: which side the text sits on (away from Dr. Sarpong). */
+  align?: "left" | "right";
 }
 
 /**
@@ -53,9 +55,9 @@ export function StoryPanels({ panels, label }: { panels: StoryPanel[]; label: st
             {p.layout === "full" ? (
               <>
                 <Image src={p.photos[0].src} alt={p.photos[0].alt} fill sizes="100vw" className="kenburns object-cover" style={{ objectPosition: p.photos[0].position || "50% 50%" }} />
-                <div aria-hidden className="absolute inset-0 bg-gradient-to-r from-ink/95 via-ink/65 to-ink/5" />
-                <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-ink/70 to-transparent" />
-                <div className="relative mx-auto w-full max-w-6xl px-6 py-24 md:px-10">{text}</div>
+                <div aria-hidden className={`absolute inset-0 ${p.align === "right" ? "bg-gradient-to-l" : "bg-gradient-to-r"} from-ink/95 via-ink/60 to-transparent`} />
+                <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-ink/60 to-transparent" />
+                <div className={`relative mx-auto flex w-full max-w-6xl px-6 py-24 md:px-10 ${p.align === "right" ? "justify-end" : ""}`}><div className="max-w-[36rem]">{text}</div></div>
               </>
             ) : (
               <div className="mx-auto grid w-full max-w-6xl items-center gap-12 px-6 py-20 md:px-10 lg:grid-cols-2 lg:gap-16">

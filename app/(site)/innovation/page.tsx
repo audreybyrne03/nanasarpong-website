@@ -18,7 +18,7 @@ export default async function InnovationPage() {
   return (
     <>
       <PageHeader eyebrow="Innovation" title={page?.title || "Innovation & Industry"} intro={page?.intro} />
-      <PhotoBand src="/photos/podium-blue-stage.jpg" alt="Dr. Sarpong at the podium on a conference stage with panelists" eyebrow="Innovation" title="From idea to operating room." position="30% 50%" />
+      <PhotoBand src="/photos/podium-blue-stage.jpg" alt="Dr. Sarpong at the podium on a conference stage with panelists" eyebrow="Innovation" title="From idea to operating room." position="12% 45%" align="right" />
 
       {projects.length > 0 && (
         <Section number="01" label="Areas of innovation" id="projects">

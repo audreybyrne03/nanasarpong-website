@@ -1,12 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
 
-import { ImplantSpinner } from "@/components/ImplantSpinner";
 import { PhotoBand } from "@/components/PhotoBand";
 import { RichText } from "@/components/RichText";
 import { Stars } from "@/components/Reviews";
 import { SmartLink } from "@/components/SmartLink";
 import { careExtras, studyUrl } from "@/content/care-extras";
+import { procedureGuides } from "@/content/procedure-guides";
 import { carePhoto } from "@/content/gallery";
 import { bookingLink } from "@/lib/booking";
 import { sectionMetadata } from "@/lib/pageMeta";
@@ -14,8 +14,6 @@ import { clean, PROCEDURE_CATEGORY_LABELS, telHref } from "@/lib/site";
 import { getProcedures, getSettings } from "@/sanity/lib/data";
 
 export const generateMetadata = sectionMetadata("carePage", "Hip & Knee Care", "/care");
-
-const SPIN_MODELS = new Set(["hip-replacement", "knee-replacement", "partial-knee-replacement", "revision-surgery", "conversion-hip-replacement"]);
 
 export default async function CarePage() {
   const [settings, procedures] = await Promise.all([getSettings(), getProcedures()]);
@@ -58,7 +56,9 @@ export default async function CarePage() {
             </nav>
           </div>
           <div className="hero-after relative lg:col-span-6">
-            <ImplantSpinner slug="hip-replacement" alt="3D model of a total hip replacement" className="[&_p]:text-paper-text/60" />
+            <div className="relative aspect-[4/3] overflow-hidden shadow-[0_40px_80px_-40px_rgba(0,0,0,0.7)]">
+              <Image src="/procedures/3d/hip-tha.jpg" alt="3D illustration of a total hip replacement inside a patient" fill preload sizes="(min-width: 1024px) 560px, 100vw" className="kenburns object-cover" />
+            </div>
             <figure className="absolute -bottom-24 -right-2 hidden w-32 rotate-[3deg] border-[5px] border-ink-raised shadow-[0_25px_50px_-20px_rgba(0,0,0,0.6)] sm:block md:w-36">
               <div className="relative aspect-square">
                 <Image src={carePhoto.src} alt={carePhoto.alt} fill sizes="200px" className="object-cover" />
@@ -82,10 +82,11 @@ export default async function CarePage() {
               <div className="mx-auto max-w-6xl px-6 py-16 md:px-10 md:py-24">
                 <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
                   <div className={`reveal relative lg:col-span-6 ${flip ? "lg:order-2" : ""}`}>
-                    <div aria-hidden className="absolute inset-[10%] -z-0 rounded-full bg-[radial-gradient(closest-side,rgba(176,106,53,0.14),transparent)]" />
-                    {SPIN_MODELS.has(slug) ? (
-                      <ImplantSpinner slug={slug} alt={p.image?.alt || `3D model of ${p.title}`} className="relative" />
-                    ) : null}
+                    {procedureGuides[slug] && (
+                      <Link href={`/care/${slug}`} className="group relative block aspect-[4/3] overflow-hidden shadow-[0_30px_60px_-35px_rgba(14,26,43,0.6)]">
+                        <Image src={procedureGuides[slug].model.src} alt={procedureGuides[slug].model.alt} fill sizes="(min-width: 1024px) 540px, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
+                      </Link>
+                    )}
                   </div>
                   <div className={`reveal lg:col-span-6 ${flip ? "lg:order-1" : ""}`}>
                     <p className="eyebrow text-copper-dark">
@@ -104,7 +105,7 @@ export default async function CarePage() {
                       </ul>
                     )}
                     <Link href={`/care/${slug}`} className="group mt-8 inline-flex items-center gap-2 text-[0.9375rem] font-medium text-copper-dark">
-                      What to expect <span aria-hidden className="inline-block transition-transform group-hover:translate-x-1">→</span>
+                      Before, during &amp; after surgery <span aria-hidden className="inline-block transition-transform group-hover:translate-x-1">→</span>
                     </Link>
                   </div>
                 </div>

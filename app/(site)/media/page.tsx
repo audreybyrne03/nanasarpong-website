@@ -129,7 +129,7 @@ export default async function MediaPage() {
           </ul>
         )}
       </Section>
-      <PhotoBand src="/photos/speaking-microphone.jpg" alt="Dr. Sarpong speaking into a microphone" eyebrow="In the media" title="Joint replacement, explained." position="60% 40%" />
+      <PhotoBand src="/photos/speaking-microphone.jpg" alt="Dr. Sarpong speaking into a microphone" eyebrow="In the media" title="Joint replacement, explained." position="35% 40%" align="right" />
       <Section number={pad()} label="Videos, features & recognition" id="media">
         <div>
           <div>

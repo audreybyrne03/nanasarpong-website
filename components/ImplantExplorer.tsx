@@ -1,15 +1,16 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 
-import { ImplantSpinner } from "./ImplantSpinner";
 
 export interface ExplorerItem {
   slug: string;
   title: string;
   summary?: string | null;
   alt: string;
+  src: string;
 }
 
 /** Homepage "explore the implant" section: pick a procedure, spin the 3D model. */
@@ -20,8 +21,11 @@ export function ImplantExplorer({ items }: { items: ExplorerItem[] }) {
   return (
     <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
       <div className="relative lg:col-span-7">
-        <div aria-hidden className="absolute inset-[8%] rounded-full bg-[radial-gradient(closest-side,rgba(222,168,123,0.22),transparent)]" />
-        <ImplantSpinner key={item.slug} slug={item.slug} alt={item.alt} className="relative" />
+        <div className="relative aspect-[4/3] overflow-hidden shadow-[0_40px_80px_-40px_rgba(14,26,43,0.6)]">
+          {items.map((it, i) => (
+            <Image key={it.slug} src={it.src} alt={i === active ? it.alt : ""} aria-hidden={i !== active} fill sizes="(min-width: 1024px) 640px, 100vw" className={`object-cover transition-all duration-700 ${i === active ? "scale-100 opacity-100" : "scale-[1.04] opacity-0"}`} />
+          ))}
+        </div>
       </div>
       <div className="lg:col-span-5">
         <ul role="tablist" aria-label="Procedures" className="divide-y divide-rule border-y border-rule">
