@@ -84,6 +84,7 @@ export default async function ProcedurePage(props: PageProps<"/care/[slug]">) {
     ...(g ? [["questions", "Questions to ask"]] : []),
   ] as [string, string][];
   let n = 0;
+  const hx = g?.xrays.find((x) => x.before && x.after);
   const num = () => String(++n).padStart(2, "0");
 
   return (
@@ -91,20 +92,38 @@ export default async function ProcedurePage(props: PageProps<"/care/[slug]">) {
       {/* Hero ------------------------------------------------------------- */}
       <header className="bg-ink text-paper">
         <div className="mx-auto grid max-w-6xl items-center gap-10 px-6 pb-14 pt-10 md:px-10 md:pb-20 md:pt-14 lg:grid-cols-12">
-          <div className="lg:col-span-6">
+          <div className={hx ? "lg:col-span-5" : "lg:col-span-6"}>
             <p className="text-sm text-paper-text/75">
               <Link href="/care" className="underline decoration-ink-line underline-offset-4 hover:text-paper hover:decoration-copper">Hip &amp; Knee Care</Link>
               {procedure.category && <span> / {PROCEDURE_CATEGORY_LABELS[clean(procedure.category)]}</span>}
             </p>
             <div className="hero-rule mt-5 h-px w-24 bg-copper" aria-hidden />
-            <h1 className="mt-8 max-w-[16ch] text-5xl leading-[1.02] md:text-6xl">{procedure.title}</h1>
+            <h1 className={`mt-8 max-w-[16ch] text-5xl leading-[1.02] md:text-6xl ${hx ? "lg:text-[3.4rem]" : ""}`}>{procedure.title}</h1>
             {procedure.summary && <p className="hero-after mt-6 max-w-[48ch] text-lg text-paper-text/85">{procedure.summary}</p>}
             <div className="hero-after mt-8 flex flex-wrap gap-3">
               <SmartLink href={booking.href} className="btn btn-copper">{booking.label} <span aria-hidden>→</span></SmartLink>
               {phone && <a href={telHref(phone)} className="btn btn-ghost-light">Call {phone}</a>}
             </div>
           </div>
-          {g && (
+          {g && hx && (
+            <figure className="hero-after lg:col-span-7">
+              <div className={`grid gap-2 shadow-[0_40px_80px_-40px_rgba(0,0,0,0.7)] ${hx.before && hx.after ? "grid-cols-[1.4fr_1fr_1fr]" : "grid-cols-3"}`}>
+                {[
+                  { src: g.model.src, alt: g.model.alt, label: "3D illustration", fit: "object-cover", bg: "bg-[#cfe0ee]" },
+                  ...(hx.before ? [{ src: hx.before[0].src, alt: hx.before[0].label, label: `Before · ${hx.before[0].label}`, fit: "object-contain", bg: "bg-black" }] : []),
+                  ...(hx.after ? [{ src: hx.after[0].src, alt: hx.after[0].label, label: `After · ${hx.after[0].label}`, fit: "object-contain", bg: "bg-black" }] : []),
+                ].map((im, k) => (
+                  <div key={im.src} className={hx.before && hx.after ? "" : k === 0 ? "col-span-2" : ""}>
+                    <div className={`relative h-64 overflow-hidden sm:h-80 lg:h-[26rem] ${im.bg}`}>
+                      <Image src={im.src} alt={im.alt} fill preload={k === 0} sizes="(min-width: 1024px) 220px, 33vw" className={im.fit} />
+                    </div>
+                    <p className="mt-2 text-xs leading-snug text-paper-text/60">{im.label}</p>
+                  </div>
+                ))}
+              </div>
+            </figure>
+          )}
+          {g && !hx && (
             <figure className="hero-after lg:col-span-6">
               <div className="relative aspect-[4/3] overflow-hidden shadow-[0_40px_80px_-40px_rgba(0,0,0,0.7)]">
                 <Image src={g.model.src} alt={g.model.alt} fill preload sizes="(min-width: 1024px) 560px, 100vw" className="object-cover" />
