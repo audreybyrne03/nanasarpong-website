@@ -506,7 +506,8 @@ export const seedTestimonials: Testimonial[] = [];
 
 /** Manual entries and ORCID overrides. ORCID + the CV archive cover the rest. */
 export const seedPublicationEntries: PublicationEntry[] = [
-  { _id: "pub-featured-mixed-reality", title: "A Novel Mixed-Reality System has Comparable Accuracy to a Robotic System in Total Knee Arthroplasty", featured: true },
   { _id: "pub-featured-oscar", title: "From Accuracy to Adoption: A Clinical Readiness Framework for Artificial Intelligence in Orthopaedic Surgery (OSCAR)", featured: true },
   { _id: "pub-featured-sensor-rct", title: "No benefit to sensor-guided balancing compared with freehand balancing in TKA: a randomized controlled trial", featured: true },
+  { _id: "pub-featured-language-concordant", title: "Language-concordant preoperative education is associated with reduced readmission rates after total knee arthroplasty", featured: true },
+  { _id: "pub-featured-anterior-revision", title: "Aseptic Revision Total Hip Arthroplasty Through an Anterior Approach: Survivorship and Risk Factors for Re-Revision", featured: true },
 ];

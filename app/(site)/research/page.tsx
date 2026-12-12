@@ -17,6 +17,14 @@ const PUBMED_URL = "https://pubmed.ncbi.nlm.nih.gov/?term=Sarpong+NO%5BAuthor%5D
 
 export const generateMetadata = sectionMetadata("researchPage", "Research & Publications", "/research");
 
+function authorRole(authors?: string) {
+  const list = (authors ?? "").split(",").map((a) => a.trim()).filter(Boolean);
+  if (!list.length) return null;
+  if (/Sarpong/.test(list[0])) return "First author";
+  if (/Sarpong/.test(list[list.length - 1])) return "Senior author";
+  return null;
+}
+
 export default async function ResearchPage() {
   const [settings, publications, count, grants] = await Promise.all([getSettings(), getPublications(), getPublicationCount(), getGrants()]);
   const page = settings.researchPage;
@@ -65,6 +73,7 @@ export default async function ResearchPage() {
             <ol className="divide-y divide-rule border-y border-rule lg:col-span-7">
               {featured.map((p) => (
                 <li key={p.id} className="py-7">
+                  {authorRole(p.authors) && <p className="mb-2 text-[0.6875rem] font-semibold uppercase tracking-[0.18em] text-copper-dark">{authorRole(p.authors)}</p>}
                   <PublicationCitation pub={p} />
                 </li>
               ))}

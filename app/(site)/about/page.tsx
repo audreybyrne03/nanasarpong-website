@@ -114,7 +114,7 @@ export default async function AboutPage() {
         </p>
         <ul className="mt-10 grid gap-8 sm:grid-cols-2 lg:max-w-3xl">
           {[
-            { name: "Haley L. Sanders, PA-C", role: "Physician Assistant", photo: "", initials: "HS" },
+            { name: "Haley L. Sanders, PA-C", role: "Physician Assistant", photo: "/photos/team-haley-sanders.jpg", initials: "HS" },
             { name: "Audrey R. Byrne, BA", role: "Research Fellow · Incoming MD Candidate", photo: "/photos/team-audrey-byrne.jpg", initials: "AB" },
           ].map((m) => (
             <li key={m.name} className="reveal">

@@ -174,7 +174,7 @@ export const procedureGuides: Record<string, ProcedureGuide> = {
       "Preserving healthy bone, cartilage and ligaments when a partial replacement is appropriate.",
     ],
     xrays: [
-      { title: "Partial knee replacement", render: M("knee-uka"), before: [X("uka-pre", "Arthritis on one side", 640, 960)], after: [X("uka-post", "Partial knee replacement", 640, 960)], caption: "Before: arthritis is concentrated in one part of the knee. After: only that part is resurfaced, and the rest of the knee is preserved." },
+      { title: "Partial knee replacement", render: M("knee-uka"), before: [X("uka-pre-b", "Arthritis on one side", 640, 960)], after: [X("uka-post-b", "Partial knee replacement", 640, 960)], caption: "Before: arthritis is concentrated in one part of the knee. After: only that part is resurfaced, and the rest of the knee is preserved." },
     ],
     dayOf: [
       "Anesthesia is discussed with you in advance.",
@@ -214,7 +214,7 @@ export const procedureGuides: Record<string, ProcedureGuide> = {
     ],
     xrays: [
       { title: "Revision knee replacement", before: [X("rtka-pre", "Failing knee replacement", 640, 960)], after: [X("rtka-post", "Revision", 640, 960)], caption: "Before: a knee replacement that is no longer working well. After: the old implant is replaced with new components that fit securely in the bone." },
-      { title: "Revision hip replacement", before: [X("rtha-pre", "Failing hip replacement", 640, 960)], after: [X("rtha-post", "Revision", 640, 960)], caption: "Before: the socket of the hip replacement has come loose and shifted. After: a new socket is secured in place." },
+      { title: "Dislocated hip replacement to revision", before: [X("rtha-pre", "Dislocated hip replacement", 640, 960)], after: [X("rtha-post", "Revision", 640, 960)], caption: "Before: the hip replacement has dislocated, with the ball out of the socket. After: the revised hip." },
     ],
     dayOf: [
       "Revision surgery is longer and more complex than a first-time replacement, and planning is tailored to the cause of failure.",
