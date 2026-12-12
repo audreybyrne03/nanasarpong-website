@@ -214,7 +214,7 @@ export const procedureGuides: Record<string, ProcedureGuide> = {
     ],
     xrays: [
       { title: "Revision knee replacement", before: [X("rtka-pre", "Failing knee replacement", 640, 960)], after: [X("rtka-post", "Revision", 640, 960)], caption: "Before: a knee replacement that is no longer working well. After: the old implant is replaced with new components that fit securely in the bone." },
-      { title: "Dislocated hip replacement to revision", before: [X("rtha-pre", "Dislocated hip replacement", 640, 960)], after: [X("rtha-post", "Revision", 640, 960)], caption: "Before: the hip replacement has dislocated, with the ball out of the socket. After: the revised hip." },
+      { title: "Dislocated hip replacement to revision", before: [X("rtha-pre", "Ball dislocated from the socket", 640, 960)], after: [X("rtha-post", "Revision", 640, 960)], caption: "Before: the ball of the hip replacement has dislocated from the socket. After: the revised hip, with the ball back in the socket." },
     ],
     dayOf: [
       "Revision surgery is longer and more complex than a first-time replacement, and planning is tailored to the cause of failure.",
