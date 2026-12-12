@@ -149,9 +149,9 @@ export const seedSettings: SiteSettings = {
       "Clinical research on enabling technology, outcomes, value and equity in hip and knee replacement. The publication list updates automatically from Dr. Sarpong’s ORCID record.",
   },
   innovationPage: {
-    title: "Innovation & Industry",
+    title: "Innovation",
     intro:
-      "Robotics, technology-assisted surgery and artificial intelligence are changing joint replacement. Dr. Sarpong studies them, teaches them, and advises the companies that build them.",
+      "Robotics, technology-assisted surgery and artificial intelligence are changing joint replacement. Dr. Sarpong studies them and teaches them, so his patients benefit from what works.",
   },
   speakingPage: {
     title: "Speaking & Education",
@@ -185,10 +185,10 @@ export const seedProfile: Profile = {
     "Dr. Sarpong performs primary hip replacement through the direct anterior approach, total and partial knee replacement, and complex primary and revision hip and knee surgery. His practice and research focus on enabling technology, including robotic and technology-assisted knee replacement.",
     "He earned his Bachelor of Science in Biology, magna cum laude, at Brandeis University as a Posse Foundation Scholar, then completed a combined MD/MBA at Tufts University School of Medicine and the Brandeis Heller School, where he was elected to Alpha Omega Alpha. He completed orthopaedic surgery residency at Columbia University Irving Medical Center/NewYork-Presbyterian, serving as Executive Chief Resident, and a fellowship in Adult Reconstruction and Joint Replacement at Hospital for Special Surgery/Weill Cornell Medical Center. He is board certified by the American Board of Orthopaedic Surgery.",
     "From 2022 to 2026, Dr. Sarpong was Assistant Professor of Orthopedic Surgery at Columbia University, where he also served as Medical Director of the Inpatient Orthopedic Unit and chaired the Orthopedic Surgery Perioperative Care Value Analysis Committee. He has authored more than 80 peer-reviewed publications, leads funded research on technology in knee replacement and on the social determinants of arthritis outcomes, and serves as an Associate Editor of Medicine Orthopaedics.",
-    "Dr. Sarpong is a committed educator. He received the Charles S. Neer Faculty Teacher of the Year Award, teaches at national courses including the HSS Annual Knee and Hip Course, and has mentored students, residents and fellows into careers in joint replacement. He serves on the National Board of Directors of The Posse Foundation and as Vice Chair of the American Association of Hip and Knee Surgeons Diversity Advisory Board.",
+    "Dr. Sarpong is a committed educator. He received the Charles S. Neer Faculty Teacher of the Year Award and has mentored students, residents and fellows into careers in joint replacement. He serves on the National Board of Directors of The Posse Foundation and as Vice Chair of the American Association of Hip and Knee Surgeons Diversity Advisory Board.",
   ].join("\n\n"),
   specialties: [
-    "Direct anterior & mini-posterior (STAR approach) hip replacement",
+    "Direct anterior approach hip replacement",
     "Robotic-assisted knee replacement",
     "Technology-assisted knee replacement",
     "Partial knee replacement",
@@ -232,17 +232,17 @@ export const seedProfile: Profile = {
     { years: "2024–2026", title: "Chair, Orthopedic Surgery Perioperative Care Value Analysis Committee", organization: "Columbia University Irving Medical Center / NewYork-Presbyterian" },
   ],
   leadership: [
-    { years: "2020–", title: "National Board of Directors; Governance Committee", organization: "The Posse Foundation" },
-    { years: "2026–", title: "Vice Chair, Diversity Advisory Board", organization: "American Association of Hip and Knee Surgeons" },
-    { years: "2024–", title: "Member, Young Arthroplasty Group", organization: "American Association of Hip and Knee Surgeons" },
-    { years: "2025–", title: "Technical Exhibits Committee", organization: "Eastern Orthopaedic Association" },
+    { years: "2020–present", title: "National Board of Directors; Governance Committee", organization: "The Posse Foundation" },
+    { years: "2026–present", title: "Vice Chair, Diversity Advisory Board", organization: "American Association of Hip and Knee Surgeons" },
+    { years: "2024–present", title: "Member, Young Arthroplasty Group", organization: "American Association of Hip and Knee Surgeons" },
+    { years: "2025–present", title: "Technical Exhibits Committee", organization: "Eastern Orthopaedic Association" },
     { years: "2020", title: "Emerging Leader", organization: "American Orthopaedic Association" },
-    { years: "2016–", title: "Co-Chair, NYC Alumni Association", organization: "Tufts University School of Medicine" },
+    { years: "2016–present", title: "Co-Chair, NYC Alumni Association", organization: "Tufts University School of Medicine" },
   ],
   honors: [
-    { year: "2026", title: "Best Doctors", organization: "New York Magazine", featured: true },
-    { year: "2026", title: "Top Doctors", organization: "Castle Connolly", featured: true },
-    { year: "2023–", title: "Rising Stars", organization: "New York Super Doctors", featured: true },
+    { year: "2026–present", title: "Best Doctors", organization: "New York Magazine", featured: true },
+    { year: "2026–present", title: "Top Doctors", organization: "Castle Connolly", featured: true },
+    { year: "2023–present", title: "Rising Stars", organization: "New York Super Doctors", featured: true },
     { year: "2024", title: "Healthcare Research All-Stars", organization: "Avant-garde Health", featured: true },
     { year: "2024", title: "Charles S. Neer Faculty Teacher of the Year Award", organization: "New York Orthopaedic Hospital / Columbia University", featured: true },
     { year: "2021", title: "Nas S. Eftekhar, MD Award for Excellence in Adult Reconstruction", organization: "New York Orthopaedic Hospital / Columbia University" },
@@ -265,11 +265,12 @@ export const seedProfile: Profile = {
     { title: "American Medical Association", detail: "Member" },
   ],
   editorial: [
-    { years: "2026–", title: "Associate Editor", organization: "Medicine Orthopaedics (Wolters Kluwer)" },
-    { years: "2021–", title: "Peer Reviewer", organization: "Journal of Arthroplasty" },
-    { years: "2023–", title: "Peer Reviewer", organization: "Bone & Joint Journal" },
-    { years: "2024–", title: "Peer Reviewer", organization: "Journal of the American Academy of Orthopaedic Surgeons" },
-    { years: "2022–", title: "Peer Reviewer", organization: "The Knee" },
+    { years: "2026–present", title: "Associate Editor", organization: "Medicine Orthopaedics (Wolters Kluwer)" },
+    { years: "2026–present", title: "Guest Editor, “Emerging Technologies in Orthopedic Surgery”", organization: "Journal of Orthopaedics and Traumatology" },
+    { years: "2021–present", title: "Peer Reviewer", organization: "Journal of Arthroplasty" },
+    { years: "2023–present", title: "Peer Reviewer", organization: "Bone & Joint Journal" },
+    { years: "2024–present", title: "Peer Reviewer", organization: "Journal of the American Academy of Orthopaedic Surgeons" },
+    { years: "2022–present", title: "Peer Reviewer", organization: "The Knee" },
   ],
   mentorship:
     "Dr. Sarpong has mentored research fellows, medical students, residents and clinical fellows at Columbia, including residents who have gone on to fellowships in adult reconstruction and joint replacement.",
@@ -277,11 +278,11 @@ export const seedProfile: Profile = {
 };
 
 const ILLUSTRATION: Record<string, [string, string]> = {
-  "hip-replacement": ["/procedures/3d/hip-tha.jpg", "3D illustration of a total hip replacement inside a patient: collared triple-taper stem, ceramic head, liner and porous-coated cup"],
+  "hip-replacement": ["/procedures/3d/hip-tha-v2.jpg", "3D illustration of a total hip replacement inside a patient: collared triple-taper stem, ceramic head, liner and porous-coated cup"],
   "knee-replacement": ["/procedures/3d/knee-tka.jpg", "3D illustration of a total knee replacement inside a patient, with the collateral ligaments"],
   "partial-knee-replacement": ["/procedures/3d/knee-uka.jpg", "3D illustration of a partial knee replacement with the ACL, PCL and collateral ligaments preserved"],
-  "revision-surgery": ["/procedures/3d/knee-revision.jpg", "3D render of a revision knee replacement with stemmed femoral and tibial components"],
-  "conversion-hip-replacement": ["/procedures/3d/conv-tha.jpg", "3D render of a conversion hip replacement with a long femoral stem and cerclage cables"],
+  "revision-surgery": ["/procedures/revision-xray.jpg", "X-rays of a knee replacement before and after revision surgery"],
+  "conversion-hip-replacement": ["/procedures/3d/conv-tha-v2.jpg", "3D render of a conversion hip replacement with a long femoral stem and cerclage cables"],
 };
 
 const P = (title: string, slug: string, category: string, summary: string, body: string, highlights: string[], featured = true): Procedure => ({
@@ -303,9 +304,9 @@ export const seedProcedures: Procedure[] = [
     "Total Hip Replacement",
     "hip-replacement",
     "hip",
-    "Direct anterior and mini-posterior (STAR approach) hip replacement, chosen for your anatomy and activity goals.",
-    "Total hip replacement relieves pain from arthritis and other conditions by replacing the worn ball and socket of the hip with implants.\n\nDr. Sarpong performs hip replacement through both the direct anterior and the mini-posterior (STAR approach) approaches. The approach is selected for each patient based on anatomy, bone quality, prior surgery and goals, rather than a one-size-fits-all choice. Careful planning of implant size and position aims to restore leg length and hip mechanics.\n\nMany patients walk the day of surgery, and some are able to go home the same day when it is safe to do so.",
-    ["Direct anterior & mini-posterior (STAR) approaches", "Patients with spinal stiffness or deformity", "Same-day discharge when appropriate"],
+    "Direct anterior approach hip replacement, planned around your anatomy and activity goals.",
+    "Total hip replacement relieves pain from arthritis and other conditions by replacing the worn ball and socket of the hip with implants.\n\nDr. Sarpong performs primary hip replacement through the direct anterior approach. Careful planning of implant size and position aims to restore leg length and hip mechanics.\n\nMany patients walk the day of surgery, and some are able to go home the same day when it is safe to do so.",
+    ["Direct anterior approach", "Patients with spinal stiffness or deformity", "Same-day discharge when appropriate"],
   ),
   P(
     "Technology-Assisted & Robotic Knee Replacement",
@@ -327,8 +328,8 @@ export const seedProcedures: Procedure[] = [
     "Revision Hip & Knee Replacement",
     "revision-surgery",
     "revision",
-    "Expert care when a prior hip or knee replacement is painful, loose, unstable or infected.",
-    "Revision surgery replaces some or all of a previous joint replacement that has worn, loosened, become unstable or infected, or has been affected by a fracture around the implant.\n\nRevision procedures are more complex than first-time joint replacement and require careful evaluation, planning and specialized implants. Dr. Sarpong teaches revision techniques at national courses and has published on outcomes after revision hip replacement, including through the anterior approach.",
+    "Expert care when a prior hip or knee replacement is painful, loose or infected.",
+    "Revision surgery replaces some or all of a previous joint replacement that has loosened or become infected.\n\nRevision procedures are more complex than first-time joint replacement and require careful evaluation, planning and specialized implants. Dr. Sarpong teaches revision techniques at national courses and has published on outcomes after revision hip replacement, including through the anterior approach.",
     ["Loosening, wear & instability", "Periprosthetic joint infection", "Fractures around implants"],
   ),
   P(

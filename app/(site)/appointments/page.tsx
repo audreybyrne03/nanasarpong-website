@@ -15,7 +15,6 @@ export default async function AppointmentsPage() {
   const emails = [
     { label: "Office", value: settings.contact?.officeEmail },
     { label: "Media & speaking", value: settings.contact?.mediaEmail },
-    { label: "Industry & innovation", value: settings.contact?.industryEmail },
   ].filter((e) => e.value);
 
   return (
@@ -80,7 +79,7 @@ export default async function AppointmentsPage() {
             ))}
           </dl>
         ) : (
-          <p className="max-w-[60ch] text-slate">For appointments, please use the scheduling details above. Media, speaking and industry inquiries can be directed through Dr. Sarpong’s office.</p>
+          <p className="max-w-[60ch] text-slate">For appointments, please use the scheduling details above. Media and speaking inquiries can be directed through Dr. Sarpong’s office.</p>
         )}
         <p className="mt-8 max-w-[70ch] text-sm text-slate">Please do not send personal health information by e-mail or through this website. For urgent medical concerns, call 911 or go to the nearest emergency department.</p>
       </Section>

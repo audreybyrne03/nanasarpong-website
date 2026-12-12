@@ -30,8 +30,7 @@ function Views({ views }: { views: XrayView[] }) {
 }
 
 export function XrayCase({ c }: { c: Case }) {
-  const cols = [c.render, c.before, c.after].filter(Boolean).length;
-  const grid = cols === 3 ? "md:grid-cols-3" : cols === 2 ? "md:grid-cols-2" : "md:grid-cols-[minmax(0,26rem)]";
+  const grid = "md:grid-cols-3";
   return (
     <figure className="reveal">
       <h3 className="font-serif text-2xl md:text-3xl">{c.title}</h3>

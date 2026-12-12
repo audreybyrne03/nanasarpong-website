@@ -14,7 +14,6 @@ import { SmartLink } from "@/components/SmartLink";
 import { bookingLink } from "@/lib/booking";
 import { clean, isActiveWindow, telHref } from "@/lib/site";
 import {
-  getIndustryRoles,
   getInnovationProjects,
   getLocations,
   getProcedures,
@@ -47,12 +46,11 @@ export const revalidate = 43200;
 const pad = (n: number) => String(n).padStart(2, "0");
 
 export default async function HomePage() {
-  const [settings, profile, procedures, projects, roles, publications, pubCount, locations, testimonials] = await Promise.all([
+  const [settings, profile, procedures, projects, publications, pubCount, locations, testimonials] = await Promise.all([
     getSettings(),
     getProfile(),
     getProcedures(),
     getInnovationProjects(),
-    getIndustryRoles(),
     getPublications(),
     getPublicationCount(),
     getLocations(),
@@ -62,7 +60,6 @@ export default async function HomePage() {
   const hero = settings.hero ?? {};
   const featuredProcedures = procedures.filter((p) => p.featured !== false).slice(0, 6);
   const featuredProjects = projects.filter((p) => p.featured).slice(0, 3);
-  const partners = [...new Set(roles.filter((r) => r.current !== false && r.type !== "committee").map((r) => r.organization))];
   const featuredPubs = (() => {
     const picked = publications.filter((p) => p.featured);
     return (picked.length ? picked : publications.filter((p) => p.type === "journal-article")).slice(0, 3);
@@ -262,7 +259,7 @@ export default async function HomePage() {
               title: p.title,
               summary: p.summary,
               alt: p.image?.alt || `3D model of ${p.title}`,
-              src: procedureGuides[clean(p.slug) ?? ""]?.model.src ?? "/procedures/3d/hip-tha.jpg",
+              src: procedureGuides[clean(p.slug) ?? ""]?.model.src ?? "/procedures/3d/hip-tha-v2.jpg",
             }))}
           />
           <p className="mt-14 flex flex-wrap items-center gap-4 border-t border-rule pt-8">
@@ -273,14 +270,14 @@ export default async function HomePage() {
       )}
 
       {/* Innovation ----------------------------------------------------- */}
-      {(featuredProjects.length > 0 || partners.length > 0) && (
+      {featuredProjects.length > 0 && (
         <Section
           number={pad(++n)}
-          label="Innovation & industry"
+          label="Innovation"
           title={settings.sectionTitles?.innovation || undefined}
           tone="ink"
           id="innovation"
-          action={<Link href="/innovation" className="text-[0.9375rem] text-paper-text/80 underline decoration-ink-line underline-offset-4 hover:text-paper hover:decoration-copper">Innovation & industry →</Link>}
+          action={<Link href="/innovation" className="text-[0.9375rem] text-paper-text/80 underline decoration-ink-line underline-offset-4 hover:text-paper hover:decoration-copper">Innovation →</Link>}
         >
           <div className="grid gap-10 md:grid-cols-3">
             {featuredProjects.map((p) => (
@@ -291,16 +288,6 @@ export default async function HomePage() {
               </div>
             ))}
           </div>
-          {partners.length > 0 && (
-            <div className="mt-14 border-t border-ink-line pt-8">
-              <p className="text-sm text-paper-text/60">Advisory and education roles with</p>
-              <ul className="mt-4 flex flex-wrap gap-x-10 gap-y-3 font-serif text-2xl text-paper/90">
-                {partners.map((name) => (
-                  <li key={name}>{name}</li>
-                ))}
-              </ul>
-            </div>
-          )}
         </Section>
       )}
 

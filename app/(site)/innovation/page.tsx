@@ -3,21 +3,17 @@ import { PageHeader, Section } from "@/components/PageHeader";
 import { SanityImage } from "@/components/SanityImage";
 import { SmartLink } from "@/components/SmartLink";
 import { sectionMetadata } from "@/lib/pageMeta";
-import { clean, INDUSTRY_TYPE_LABELS } from "@/lib/site";
-import { getIndustryRoles, getInnovationProjects, getSettings } from "@/sanity/lib/data";
+import { getInnovationProjects, getSettings } from "@/sanity/lib/data";
 
-export const generateMetadata = sectionMetadata("innovationPage", "Innovation & Industry", "/innovation");
+export const generateMetadata = sectionMetadata("innovationPage", "Innovation", "/innovation");
 
 export default async function InnovationPage() {
-  const [settings, projects, roles] = await Promise.all([getSettings(), getInnovationProjects(), getIndustryRoles()]);
+  const [settings, projects] = await Promise.all([getSettings(), getInnovationProjects()]);
   const page = settings.innovationPage;
-  const current = roles.filter((r) => r.current !== false);
-  const past = roles.filter((r) => r.current === false);
-  const email = settings.contact?.industryEmail;
 
   return (
     <>
-      <PageHeader eyebrow="Innovation" title={page?.title || "Innovation & Industry"} intro={page?.intro} />
+      <PageHeader eyebrow="Innovation" title={page?.title || "Innovation"} intro={page?.intro} />
       <PhotoBand src="/photos/podium-blue-stage.jpg" alt="Dr. Sarpong at the podium on a conference stage with panelists" eyebrow="Innovation" title="From idea to operating room." position="12% 45%" align="right" />
 
       {projects.length > 0 && (
@@ -53,58 +49,6 @@ export default async function InnovationPage() {
         </Section>
       )}
 
-      {roles.length > 0 && (
-        <Section number="02" label="Industry & advisory roles" tone="ink" id="industry">
-          <ul className="divide-y divide-ink-line border-y border-ink-line">
-            {[...current, ...past].map((r) => (
-              <li key={r._id} className="grid gap-2 py-6 md:grid-cols-12 md:gap-6">
-                <div className="md:col-span-4">
-                  <p className="font-serif text-2xl">
-                    {r.url ? <SmartLink href={r.url} className="hover:text-copper-light">{r.organization}</SmartLink> : r.organization}
-                  </p>
-                  <p className="text-sm text-paper-text/60">
-                    {[r.type && INDUSTRY_TYPE_LABELS[clean(r.type)], r.years].filter(Boolean).join(" · ")}
-                  </p>
-                </div>
-                <div className="md:col-span-8">
-                  <p className="text-paper">{r.role}</p>
-                  {r.description && <p className="mt-1 text-paper-text/70">{r.description}</p>}
-                </div>
-              </li>
-            ))}
-          </ul>
-          {settings.disclosure?.text && (
-            <div className="mt-10 max-w-[80ch] text-sm text-paper-text/70">
-              <p>{settings.disclosure.text}</p>
-              {(settings.disclosure.links?.length ?? 0) > 0 && (
-                <p className="mt-2 flex flex-wrap gap-4">
-                  {settings.disclosure.links!.map((l) => (
-                    <SmartLink key={l.url} href={l.url} className="text-copper-light underline underline-offset-4">{l.label}</SmartLink>
-                  ))}
-                </p>
-              )}
-            </div>
-          )}
-        </Section>
-      )}
-
-      <Section number="03" label="Collaborate" id="collaborate">
-        <div className="grid gap-8 md:grid-cols-12">
-          <h2 className="text-4xl leading-tight md:col-span-7">Industry, startup and research partnerships</h2>
-          <div className="md:col-span-5">
-            <p className="text-slate">
-              Dr. Sarpong welcomes conversations about surgeon advisory work, product development, clinical research and surgeon education in hip and knee arthroplasty.
-            </p>
-            <p className="mt-6">
-              {email ? (
-                <SmartLink href={`mailto:${email}`} className="btn btn-ink">Get in touch</SmartLink>
-              ) : (
-                <SmartLink href="/appointments#contact" className="btn btn-ink">Contact</SmartLink>
-              )}
-            </p>
-          </div>
-        </div>
-      </Section>
     </>
   );
 }

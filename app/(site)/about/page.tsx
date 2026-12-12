@@ -109,31 +109,27 @@ export default async function AboutPage() {
         </Section>
       )}
       <Section number={pad()} label="Clinical & research team" title="The team behind the care." tone="deep" id="team">
-        <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
-          <figure className="reveal relative lg:col-span-7">
-            <div className="relative aspect-[1381/1400] overflow-hidden shadow-[0_30px_60px_-30px_rgba(14,26,43,0.55)]">
-              <Image src="/photos/team-aahks-2026.jpg" alt="Audrey R. Byrne, Haley L. Sanders and Dr. Nana O. Sarpong seated together at the AAHKS 2026 Annual Meeting" fill sizes="(min-width: 1024px) 620px, 100vw" className="object-cover" />
-            </div>
-            <figcaption className="mt-3 text-sm text-slate">AAHKS Annual Meeting, 2026</figcaption>
-          </figure>
-          <div className="reveal lg:col-span-5">
-            <p className="text-lg leading-relaxed text-slate">
-              Patients are cared for by a team: Dr. Sarpong works alongside his physician assistant and research fellow, in clinic, in the operating room and in the lab.
-            </p>
-            <ul className="mt-8 divide-y divide-rule border-y border-rule">
-              {[
-                { name: "Nana O. Sarpong, MD, MBA", role: "Attending Orthopaedic Surgeon" },
-                { name: "Haley L. Sanders, PA-C", role: "Physician Assistant" },
-                { name: "Audrey R. Byrne, BA", role: "Research Fellow · Incoming MD Candidate" },
-              ].map((m) => (
-                <li key={m.name} className="py-4">
-                  <p className="font-serif text-2xl leading-tight">{m.name}</p>
-                  <p className="mt-1 text-sm uppercase tracking-[0.12em] text-copper-dark">{m.role}</p>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
+        <p className="max-w-[60ch] text-lg leading-relaxed text-slate">
+          Patients are cared for by a team: Dr. Sarpong works alongside his physician assistant and research fellow, in clinic, in the operating room and in the lab.
+        </p>
+        <ul className="mt-10 grid gap-8 sm:grid-cols-2 lg:max-w-3xl">
+          {[
+            { name: "Haley L. Sanders, PA-C", role: "Physician Assistant", photo: "", initials: "HS" },
+            { name: "Audrey R. Byrne, BA", role: "Research Fellow · Incoming MD Candidate", photo: "/photos/team-audrey-byrne.jpg", initials: "AB" },
+          ].map((m) => (
+            <li key={m.name} className="reveal">
+              <div className="relative aspect-[3/4] overflow-hidden bg-paper shadow-[0_30px_60px_-30px_rgba(14,26,43,0.45)]">
+                {m.photo ? (
+                  <Image src={m.photo} alt={`Headshot of ${m.name}`} fill sizes="(min-width: 640px) 360px, 100vw" className="object-cover object-top" />
+                ) : (
+                  <span className="absolute inset-0 grid place-items-center font-serif text-6xl text-copper/70">{m.initials}</span>
+                )}
+              </div>
+              <p className="mt-4 font-serif text-2xl leading-tight">{m.name}</p>
+              <p className="mt-1 text-sm uppercase tracking-[0.12em] text-copper-dark">{m.role}</p>
+            </li>
+          ))}
+        </ul>
       </Section>
       <PhotoBand src="/photos/gala-remarks.jpg" alt="Dr. Sarpong giving remarks at an evening event" eyebrow="Leadership & service" title="Building a field that reaches every patient." align="right" position="28% 40%" />
       {(profile.honors?.length ?? 0) > 0 && (
@@ -141,7 +137,7 @@ export default async function AboutPage() {
           <ul className="grid gap-x-10 gap-y-6 md:grid-cols-2">
             {profile.honors!.map((h, i) => (
               <li key={i} className="flex gap-5 border-t border-rule pt-4">
-                <span className="w-14 shrink-0 text-sm tabular-nums text-copper-dark">{h.year}</span>
+                <span className="w-28 shrink-0 text-sm tabular-nums text-copper-dark">{h.year}</span>
                 <span>
                   <span className="block font-serif text-xl leading-snug">{h.title}</span>
                   {h.organization && <span className="text-sm text-slate">{h.organization}</span>}

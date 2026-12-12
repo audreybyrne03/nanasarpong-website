@@ -57,7 +57,7 @@ export default async function CarePage() {
           </div>
           <div className="hero-after relative lg:col-span-6">
             <div className="relative aspect-[4/3] overflow-hidden shadow-[0_40px_80px_-40px_rgba(0,0,0,0.7)]">
-              <Image src="/procedures/3d/hip-tha.jpg" alt="3D illustration of a total hip replacement inside a patient" fill preload sizes="(min-width: 1024px) 560px, 100vw" className="kenburns object-cover" />
+              <Image src="/procedures/3d/hip-tha-v2.jpg" alt="3D illustration of a total hip replacement inside a patient" fill preload sizes="(min-width: 1024px) 560px, 100vw" className="kenburns object-cover" />
             </div>
             <figure className="absolute -bottom-24 -right-2 hidden w-32 rotate-[3deg] border-[5px] border-ink-raised shadow-[0_25px_50px_-20px_rgba(0,0,0,0.6)] sm:block md:w-36">
               <div className="relative aspect-square">
