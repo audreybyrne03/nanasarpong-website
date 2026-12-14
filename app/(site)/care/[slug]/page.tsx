@@ -107,9 +107,8 @@ export default async function ProcedurePage(props: PageProps<"/care/[slug]">) {
           </div>
           {g && hx && (
             <figure className="hero-after lg:col-span-7">
-              <div className={`grid gap-2 shadow-[0_40px_80px_-40px_rgba(0,0,0,0.7)] ${g.model.kind === "xray" ? "grid-cols-2" : hx.before && hx.after ? "grid-cols-[1.4fr_1fr_1fr]" : "grid-cols-3"}`}>
+              <div className={`grid gap-2 shadow-[0_40px_80px_-40px_rgba(0,0,0,0.7)] grid-cols-2`}>
                 {[
-                  ...(g.model.kind !== "xray" ? [{ src: g.model.src, alt: g.model.alt, label: "3D illustration", fit: "object-cover", bg: "bg-[#cfe0ee]" }] : []),
                   ...(hx.before ? [{ src: hx.before[0].src, alt: hx.before[0].label, label: `Before · ${hx.before[0].label}`, fit: "object-contain", bg: "bg-black" }] : []),
                   ...(hx.after ? [{ src: hx.after[0].src, alt: hx.after[0].label, label: `After · ${hx.after[0].label}`, fit: "object-contain", bg: "bg-black" }] : []),
                 ].map((im, k) => (
@@ -128,7 +127,7 @@ export default async function ProcedurePage(props: PageProps<"/care/[slug]">) {
               <div className="relative aspect-[4/3] overflow-hidden shadow-[0_40px_80px_-40px_rgba(0,0,0,0.7)]">
                 <Image src={g.model.src} alt={g.model.alt} fill preload sizes="(min-width: 1024px) 560px, 100vw" className="object-cover" />
               </div>
-              <figcaption className="mt-3 text-xs text-paper-text/55">3D illustration</figcaption>
+              
             </figure>
           )}
         </div>
@@ -193,7 +192,7 @@ export default async function ProcedurePage(props: PageProps<"/care/[slug]">) {
 
           {(g.xrays.length > 0 || g.sequences) && (
           <Block id="imaging" n={num()} label="X-rays" title="Before and after, on X-ray">
-            <p className="max-w-[64ch] text-slate">Real X-rays, shown beside the 3D illustrations where available. Images are shown without identifying information, and before and after images are not always from the same patient. Tap an X-ray to enlarge it.</p>
+            <p className="max-w-[64ch] text-slate">Real X-rays from patients. Images are shown without identifying information, and before and after images are not always from the same patient. Tap an X-ray to enlarge it.</p>
             <div className="mt-10 space-y-16">
               {g.xrays.map((x) => <XrayCase key={x.title} c={x} />)}
             </div>
@@ -297,13 +296,6 @@ export default async function ProcedurePage(props: PageProps<"/care/[slug]">) {
           </div>
           <p className="mt-12 max-w-[80ch] border-t border-ink-line pt-6 text-sm text-paper-text/60">
             A note on what you read here: this page is general information, not a diagnosis or medical advice.
-            {g?.model.kind !== "xray" && (
-              <>
-                {" "}3D illustrations use anatomy from{" "}
-                <SmartLink href="https://lifesciencedb.jp/bp3d/" className="underline underline-offset-2">BodyParts3D</SmartLink>, © 2008 Life Science Integrated Database Center, licensed under{" "}
-                <SmartLink href="https://creativecommons.org/licenses/by-sa/2.1/jp/deed.en" className="underline underline-offset-2">CC BY-SA 2.1 Japan</SmartLink>; the illustrations are shared under the same license.
-              </>
-            )}
           </p>
         </div>
       </section>

@@ -2,10 +2,10 @@
  * Patient-education content for each procedure page (/care/[slug]).
  * General information only — not a recovery timeline, which varies widely
  * from patient to patient. X-rays are de-identified (cropped, no names, dates
- * or facility markers) and shown beside the 3D illustrations.
+ * or facility markers).
  */
 export interface XrayView { src: string; label: string; w: number; h: number }
-export interface XrayCase { title: string; render?: string; before?: XrayView[]; after?: XrayView[]; caption: string }
+export interface XrayCase { title: string; before?: XrayView[]; after?: XrayView[]; caption: string }
 export interface SeqStep { src: string; title: string; text: string }
 export interface ProcedureGuide {
   model: { src: string; alt: string; kind?: "xray" };
@@ -22,7 +22,6 @@ export interface ProcedureGuide {
 }
 
 const X = (n: string, label: string, w: number, h: number): XrayView => ({ src: `/xray/v2/${n}.jpg`, label, w, h });
-const M = (n: string) => `/procedures/3d/${n}.jpg`;
 
 /* shared before/after guidance */
 export const beforeSurgery = [
@@ -107,7 +106,7 @@ export const procedureGuides: Record<string, ProcedureGuide> = {
     readMore: [AAOS.tha, AAOS.outpatient],
   },
   "knee-replacement": {
-    model: { src: M("knee-tka"), alt: "3D model of a total knee replacement inside a patient, with the collateral ligaments" },
+    model: { src: "/procedures/knee-xray.jpg", alt: "X-rays of a knee with severe arthritis and after total knee replacement", kind: "xray" },
     whatItIs: [
       "Knee arthritis wears down the cartilage on the ends of the thighbone, shinbone and kneecap. It causes pain with walking and stairs, swelling, stiffness and sometimes a bow-legged or knock-kneed shape.",
       "In a total knee replacement, the worn surfaces are resurfaced with a metal femoral component and a metal tibial tray with a plastic insert, while the important ligaments that stabilize the knee are balanced.",
@@ -135,7 +134,7 @@ export const procedureGuides: Record<string, ProcedureGuide> = {
       "Choosing the technique with each patient after a careful discussion of the options.",
     ],
     xrays: [
-      { title: "Severe arthritis to total knee", render: M("knee-tka"), before: [X("knee-oa", "Severe arthritis", 640, 960)], after: [X("knee-tka", "Total knee replacement", 640, 960)], caption: "Before: the joint space has narrowed, with bone spurs at the edges of the joint. After: the worn surfaces of the knee are resurfaced." },
+      { title: "Severe arthritis to total knee", before: [X("knee-oa", "Severe arthritis", 640, 960)], after: [X("knee-tka", "Total knee replacement", 640, 960)], caption: "Before: the joint space has narrowed, with bone spurs at the edges of the joint. After: the worn surfaces of the knee are resurfaced." },
       { title: "Complex knee replacement", before: [X("complex-pre", "Before", 640, 960)], after: [X("complex-post", "Complex total knee", 640, 960)], caption: "Some knees need more than a standard replacement, for example after an earlier injury or surgery. Here the knee was rebuilt with components designed to give extra support." },
     ],
     dayOf: [
@@ -152,7 +151,7 @@ export const procedureGuides: Record<string, ProcedureGuide> = {
     readMore: [AAOS.tka, AAOS.robotic, AAOS.kneeOA],
   },
   "partial-knee-replacement": {
-    model: { src: M("knee-uka"), alt: "3D model of a partial (unicompartmental) knee replacement inside a patient, with the ACL, PCL and collateral ligaments preserved" },
+    model: { src: "/procedures/uka-xray.jpg", alt: "X-rays of a knee with arthritis on one side and after partial knee replacement", kind: "xray" },
     whatItIs: [
       "Sometimes arthritis affects only one part of the knee — most often the inner (medial) side — while the rest of the cartilage and the ligaments are healthy.",
       "A partial (unicompartmental) knee replacement resurfaces only the damaged compartment and keeps the healthy bone, cartilage and all four main ligaments, including the ACL and PCL.",
@@ -174,7 +173,7 @@ export const procedureGuides: Record<string, ProcedureGuide> = {
       "Preserving healthy bone, cartilage and ligaments when a partial replacement is appropriate.",
     ],
     xrays: [
-      { title: "Partial knee replacement", render: M("knee-uka"), before: [X("uka-pre-b", "Arthritis on one side", 640, 960)], after: [X("uka-post-b", "Partial knee replacement", 640, 960)], caption: "Before: arthritis is concentrated in one part of the knee. After: only that part is resurfaced, and the rest of the knee is preserved." },
+      { title: "Partial knee replacement", before: [X("uka-pre-b", "Arthritis on one side", 640, 960)], after: [X("uka-post-b", "Partial knee replacement", 640, 960)], caption: "Before: arthritis is concentrated in one part of the knee. After: only that part is resurfaced, and the rest of the knee is preserved." },
     ],
     dayOf: [
       "Anesthesia is discussed with you in advance.",

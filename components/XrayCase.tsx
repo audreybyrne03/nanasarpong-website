@@ -15,7 +15,7 @@ function Views({ views }: { views: XrayView[] }) {
   const [main, ...rest] = views;
   return (
     <>
-      <a href={main.src} target="_blank" rel="noopener" className="group relative block h-[24rem] overflow-hidden bg-black md:h-[28rem]">
+      <a href={main.src} target="_blank" rel="noopener" className="group relative block aspect-[2/3] overflow-hidden bg-black">
         <Image src={main.src} alt={main.label} fill sizes="(min-width: 768px) 30vw, 100vw" className="object-contain transition-transform duration-500 group-hover:scale-[1.03]" />
         <span className="absolute bottom-0 left-0 bg-ink/85 px-3 py-1.5 text-xs text-paper">{main.label}</span>
       </a>
@@ -30,18 +30,11 @@ function Views({ views }: { views: XrayView[] }) {
 }
 
 export function XrayCase({ c }: { c: Case }) {
-  const grid = "md:grid-cols-3";
+  const grid = "grid-cols-2 max-w-2xl";
   return (
     <figure className="reveal">
       <h3 className="font-serif text-2xl md:text-3xl">{c.title}</h3>
       <div className={`mt-5 grid gap-4 ${grid}`}>
-        {c.render && (
-          <Panel kind="3D illustration">
-            <div className="relative h-[24rem] overflow-hidden bg-[#cfe0ee] md:h-[28rem]">
-              <Image src={c.render} alt={`3D illustration: ${c.title}`} fill sizes="(min-width: 768px) 30vw, 100vw" className="object-cover" />
-            </div>
-          </Panel>
-        )}
         {c.before && <Panel kind="Before"><Views views={c.before} /></Panel>}
         {c.after && <Panel kind="After"><Views views={c.after} /></Panel>}
       </div>

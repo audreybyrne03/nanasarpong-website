@@ -13,7 +13,7 @@ export interface ExplorerItem {
   src: string;
 }
 
-/** Homepage "explore the implant" section: pick a procedure, spin the 3D model. */
+/** Homepage "explore the implant" section: pick a procedure, see before and after X-rays. */
 export function ImplantExplorer({ items }: { items: ExplorerItem[] }) {
   const [active, setActive] = useState(0);
   if (!items.length) return null;

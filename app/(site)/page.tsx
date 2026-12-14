@@ -248,7 +248,7 @@ export default async function HomePage() {
         <Section
           number={pad(++n)}
           label="Hip & knee care"
-          title="See inside each procedure."
+          title="Before and after, on X-ray."
           tone="deep"
           id="care"
           action={<Link href="/care" className="link-quiet text-[0.9375rem]">All conditions & procedures →</Link>}
@@ -258,7 +258,7 @@ export default async function HomePage() {
               slug: clean(p.slug) ?? "",
               title: p.title,
               summary: p.summary,
-              alt: p.image?.alt || `3D model of ${p.title}`,
+              alt: p.image?.alt || `X-rays: ${p.title}`,
               src: procedureGuides[clean(p.slug) ?? ""]?.model.src ?? "/procedures/hip-xray.jpg",
             }))}
           />

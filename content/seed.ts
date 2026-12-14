@@ -279,8 +279,8 @@ export const seedProfile: Profile = {
 
 const ILLUSTRATION: Record<string, [string, string]> = {
   "hip-replacement": ["/procedures/hip-xray.jpg", "X-rays of a hip with severe arthritis and after total hip replacement"],
-  "knee-replacement": ["/procedures/3d/knee-tka.jpg", "3D illustration of a total knee replacement inside a patient, with the collateral ligaments"],
-  "partial-knee-replacement": ["/procedures/3d/knee-uka.jpg", "3D illustration of a partial knee replacement with the ACL, PCL and collateral ligaments preserved"],
+  "knee-replacement": ["/procedures/knee-xray.jpg", "X-rays of a knee with severe arthritis and after total knee replacement"],
+  "partial-knee-replacement": ["/procedures/uka-xray.jpg", "X-rays of a knee before and after partial knee replacement"],
   "revision-surgery": ["/procedures/revision-xray.jpg", "X-rays of a knee replacement before and after revision surgery"],
   "conversion-hip-replacement": ["/procedures/conversion-xray.jpg", "X-rays of a hip before and after conversion to a total hip replacement"],
 };
