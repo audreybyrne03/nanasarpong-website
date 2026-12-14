@@ -259,7 +259,7 @@ export default async function HomePage() {
               title: p.title,
               summary: p.summary,
               alt: p.image?.alt || `3D model of ${p.title}`,
-              src: procedureGuides[clean(p.slug) ?? ""]?.model.src ?? "/procedures/3d/hip-tha-v2.jpg",
+              src: procedureGuides[clean(p.slug) ?? ""]?.model.src ?? "/procedures/hip-xray.jpg",
             }))}
           />
           <p className="mt-14 flex flex-wrap items-center gap-4 border-t border-rule pt-8">

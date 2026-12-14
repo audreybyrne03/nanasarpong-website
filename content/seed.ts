@@ -278,11 +278,11 @@ export const seedProfile: Profile = {
 };
 
 const ILLUSTRATION: Record<string, [string, string]> = {
-  "hip-replacement": ["/procedures/3d/hip-tha-v2.jpg", "3D illustration of a total hip replacement inside a patient: collared triple-taper stem, ceramic head, liner and porous-coated cup"],
+  "hip-replacement": ["/procedures/hip-xray.jpg", "X-rays of a hip with severe arthritis and after total hip replacement"],
   "knee-replacement": ["/procedures/3d/knee-tka.jpg", "3D illustration of a total knee replacement inside a patient, with the collateral ligaments"],
   "partial-knee-replacement": ["/procedures/3d/knee-uka.jpg", "3D illustration of a partial knee replacement with the ACL, PCL and collateral ligaments preserved"],
   "revision-surgery": ["/procedures/revision-xray.jpg", "X-rays of a knee replacement before and after revision surgery"],
-  "conversion-hip-replacement": ["/procedures/3d/conv-tha-v2.jpg", "3D render of a conversion hip replacement with a long femoral stem and cerclage cables"],
+  "conversion-hip-replacement": ["/procedures/conversion-xray.jpg", "X-rays of a hip before and after conversion to a total hip replacement"],
 };
 
 const P = (title: string, slug: string, category: string, summary: string, body: string, highlights: string[], featured = true): Procedure => ({

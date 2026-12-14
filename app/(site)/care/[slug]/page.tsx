@@ -296,9 +296,14 @@ export default async function ProcedurePage(props: PageProps<"/care/[slug]">) {
             </div>
           </div>
           <p className="mt-12 max-w-[80ch] border-t border-ink-line pt-6 text-sm text-paper-text/60">
-            A note on what you read here: this page is general information, not a diagnosis or medical advice. 3D illustrations use anatomy from{" "}
-            <SmartLink href="https://lifesciencedb.jp/bp3d/" className="underline underline-offset-2">BodyParts3D</SmartLink>, © 2008 Life Science Integrated Database Center, licensed under{" "}
-            <SmartLink href="https://creativecommons.org/licenses/by-sa/2.1/jp/deed.en" className="underline underline-offset-2">CC BY-SA 2.1 Japan</SmartLink>; the illustrations are shared under the same license.
+            A note on what you read here: this page is general information, not a diagnosis or medical advice.
+            {g?.model.kind !== "xray" && (
+              <>
+                {" "}3D illustrations use anatomy from{" "}
+                <SmartLink href="https://lifesciencedb.jp/bp3d/" className="underline underline-offset-2">BodyParts3D</SmartLink>, © 2008 Life Science Integrated Database Center, licensed under{" "}
+                <SmartLink href="https://creativecommons.org/licenses/by-sa/2.1/jp/deed.en" className="underline underline-offset-2">CC BY-SA 2.1 Japan</SmartLink>; the illustrations are shared under the same license.
+              </>
+            )}
           </p>
         </div>
       </section>

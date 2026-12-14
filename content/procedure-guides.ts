@@ -62,7 +62,7 @@ const AAOS = {
 
 export const procedureGuides: Record<string, ProcedureGuide> = {
   "hip-replacement": {
-    model: { src: M("hip-tha-v2"), alt: "3D model of a total hip replacement inside a patient: collared triple-taper stem, ceramic head, polyethylene liner and porous-coated cup" },
+    model: { src: "/procedures/hip-xray.jpg", alt: "X-rays of a hip with severe arthritis and the same hip after total hip replacement", kind: "xray" },
     whatItIs: [
       "Hip arthritis wears away the smooth cartilage that lets the ball (femoral head) and socket (acetabulum) glide. The result is pain in the groin, thigh or buttock, stiffness, and difficulty walking, putting on shoes or sleeping.",
       "In a total hip replacement, the damaged ball is replaced with a ceramic or metal head on a stem placed inside the thighbone, and the socket is lined with a metal shell and a smooth liner.",
@@ -91,7 +91,7 @@ export const procedureGuides: Record<string, ProcedureGuide> = {
       "Walking the day of surgery for many patients, and same-day discharge when it is safe.",
     ],
     xrays: [
-      { title: "Severe arthritis to total hip", render: M("hip-tha-v2"), before: [X("hip-oa", "Severe arthritis", 640, 960)], after: [X("hip-tha", "Total hip replacement", 640, 960)], caption: "Before: the joint space has narrowed and bone spurs have formed around the hip. After: the worn ball and socket are replaced." },
+      { title: "Severe arthritis to total hip", before: [X("hip-oa-b", "Severe arthritis", 640, 960)], after: [X("hip-tha", "Total hip replacement", 640, 960)], caption: "Before: the joint space has narrowed and bone spurs have formed around the hip. After: the worn ball and socket are replaced." },
     ],
     dayOf: [
       "Anesthesia is discussed with you in advance; many hip replacements are done with a spinal anesthetic and sedation.",
@@ -229,7 +229,7 @@ export const procedureGuides: Record<string, ProcedureGuide> = {
     readMore: [AAOS.rTHA, AAOS.rTKA],
   },
   "conversion-hip-replacement": {
-    model: { src: M("conv-tha-v2"), alt: "3D model of a conversion hip replacement with a long femoral stem and cerclage cables" },
+    model: { src: "/procedures/conversion-xray.jpg", alt: "X-rays of a hip with a screw from a prior fracture repair and after conversion to a total hip replacement", kind: "xray" },
     whatItIs: [
       "Some patients develop pain or arthritis after a hip fracture repair, or the fixation fails — for example, when a screw cuts out of the femoral head or the fracture does not heal.",
       "Conversion total hip replacement removes the old hardware and replaces the hip, often with longer stems and specialized techniques to manage the altered anatomy.",
@@ -251,17 +251,8 @@ export const procedureGuides: Record<string, ProcedureGuide> = {
       "Several published studies of conversion total hip replacement, including through the direct anterior approach.",
     ],
     xrays: [
-      { title: "Prior fracture surgery to total hip", render: M("conv-tha-v2"), before: [X("cth-pre", "Screw from a fracture repair", 640, 960)], after: [X("cth-post", "Conversion total hip", 640, 960)], caption: "Before: a screw from an earlier hip fracture repair, with a painful hip. After: the hardware is removed and the hip is replaced." },
+      { title: "Prior fracture surgery to total hip", before: [X("cth-pre", "Screw from a fracture repair", 640, 960)], after: [X("cth-post", "Conversion total hip", 640, 960)], caption: "Before: a screw from an earlier hip fracture repair, with a painful hip. After: the hardware is removed and the hip is replaced." },
       { title: "Hip fracture to total hip", before: [X("fnfx-pre", "Femoral neck fracture", 640, 960)], after: [X("fnfx-post", "Total hip replacement", 640, 960)], caption: "Before: a fracture of the femoral neck, just below the ball of the hip. After: a total hip replacement." },
-    ],
-    sequences: [
-      {
-        title: "From failed fixation to hip replacement",
-        steps: [
-          { src: M("nail-failed-v2"), title: "Failed fracture fixation", text: "A nail and lag screw were used to repair a hip fracture; the head has collapsed and the screw has cut out." },
-          { src: M("conv-tha-v2"), title: "Conversion to a total hip", text: "The hardware is removed and the hip is replaced, with a long stem and cables to protect the femur." },
-        ],
-      },
     ],
     dayOf: [
       "Conversion surgery is more involved than a routine hip replacement because hardware must be removed and anatomy may be altered.",
